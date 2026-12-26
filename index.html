@@ -275,6 +275,21 @@
     </style>
 </head>
 <body class="flex flex-col justify-between min-h-screen">
+    <!-- Shared SVG Gradients for Chess Pieces (Defined once to avoid duplicate IDs) -->
+    <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="wPieceGrad" x1="20%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="60%" stop-color="#F5F3EC"/>
+                <stop offset="100%" stop-color="#DDD9CE"/>
+            </linearGradient>
+            <linearGradient id="bPieceGrad" x1="20%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#434752"/>
+                <stop offset="50%" stop-color="#22252C"/>
+                <stop offset="100%" stop-color="#101216"/>
+            </linearGradient>
+        </defs>
+    </svg>
 
     <!-- ==================== MINIMAL HEADER ==================== -->
     <header class="w-full max-w-2xl mx-auto px-3 sm:px-4 pt-3 pb-1 flex items-center justify-between z-20 gap-2">
@@ -310,7 +325,7 @@
             <!-- Quick ID Badge -->
             <button onclick="app.copyMyUserId()" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[11px] font-mono-en font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-sm transition" title="کپی آی‌دی اختصاصی شما برای دوستان">
                 <span id="headerMyIdText">ST-----</span>
-                <i class="ph-bold ph-Identification-badge text-xs"></i>
+                <i class="ph-bold ph-identification-badge text-xs"></i>
             </button>
 
             <!-- Install / Notifications Button -->
@@ -351,7 +366,7 @@
             <button id="navBtnSchedule" onclick="app.switchMainView('schedule')" class="py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition relative">
                 <i class="ph-bold ph-calendar-check text-sm"></i>
                 <span>زمان‌بندی</span>
-                <span id="navScheduleBadge" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-500 text-white text-[9px] font-mono-en">0</span>
+                <span id="navScheduleBadge" class="hidden px-1.5 py-[1px] rounded-full bg-emerald-500 text-white text-[9px] font-mono-en">0</span>
             </button>
             <button id="navBtnProfile" onclick="app.switchMainView('profile')" class="py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
                 <i class="ph-bold ph-medal text-sm"></i>
@@ -416,7 +431,7 @@
                 <div class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border-subtle)]">
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-semibold text-[var(--text-secondary)]">نام شما:</span>
-                        <input id="inputPlayerName" onchange="app.saveProfileFromLobby()" type="text" maxlength="14" placeholder="USER4376"
+                        <input id="inputPlayerName" onchange="app.saveProfileFromLobby()" type="text" maxlength="14" dir="ltr" placeholder="USER4376"
                             class="bg-transparent font-mono-en font-bold text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none w-28" />
                     </div>
                     <button onclick="app.copyMyUserId()" class="flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[10px] font-mono-en font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
@@ -533,7 +548,7 @@
                     </button>
 
                     <div class="flex items-center gap-2 p-1.5 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border-subtle)]">
-                        <input id="inputJoinCode" type="text" maxlength="6" placeholder="کد اتاق (مثلاً A4F9)"
+                        <input id="inputJoinCode" type="text" maxlength="6" dir="ltr" placeholder="کد اتاق (مثلاً A4F9)"
                             class="flex-1 bg-transparent px-3 py-1.5 text-center font-mono-en font-bold uppercase text-xs text-[var(--text-primary)] focus:outline-none" />
                         <button onclick="app.joinOnlineRoom()" class="px-4 py-2 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-zinc-400 font-bold text-xs shadow-sm transition">
                             ورود به اتاق
@@ -652,7 +667,7 @@
                     </div>
 
                     <button onclick="app.createScheduledMatchRequest()" class="w-full py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold text-xs flex items-center justify-center gap-1.5 hover:opacity-90 transition">
-                        <i class="ph-bold ph-clock-Afternoon"></i>
+                        <i class="ph-bold ph-clock-afternoon"></i>
                         <span>بررسی تداخل زمانی و ارسال دعوت‌نامه</span>
                     </button>
                 </div>
@@ -677,7 +692,7 @@
                         </div>
                         <div>
                             <div class="flex items-center gap-2">
-                                <input id="profileNameInput" onchange="app.updateProfileSettings()" type="text" maxlength="14"
+                                <input id="profileNameInput" onchange="app.updateProfileSettings()" type="text" maxlength="14" dir="ltr"
                                     class="bg-[var(--surface-muted)] px-2.5 py-1 rounded-lg font-mono-en font-extrabold text-sm text-[var(--text-primary)] focus:outline-none w-32" />
                                 <span id="profileOnlinePill" class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">آنلاین</span>
                             </div>
@@ -707,17 +722,17 @@
                     <!-- 3-Rank Medal Summary Cards -->
                     <div class="grid grid-cols-3 gap-2 text-center">
                         <div class="p-2.5 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border-subtle)] space-y-1">
-                            <div class="w-7 h-7 rounded-full medal-gold mx-auto flex items-center justify-center text-zinc-900 font-extrabold text-xs shadow-xs">۱</div>
+                            <div class="w-7 h-7 rounded-full medal-gold mx-auto flex items-center justify-center text-zinc-900 font-extrabold text-xs shadow-sm">۱</div>
                             <div class="text-xs font-extrabold" id="medalCountGold">0</div>
                             <div class="text-[10px] text-[var(--text-secondary)]">طلا (سطح ۱/آنلاین)</div>
                         </div>
                         <div class="p-2.5 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border-subtle)] space-y-1">
-                            <div class="w-7 h-7 rounded-full medal-silver mx-auto flex items-center justify-center text-zinc-900 font-extrabold text-xs shadow-xs">۲</div>
+                            <div class="w-7 h-7 rounded-full medal-silver mx-auto flex items-center justify-center text-zinc-900 font-extrabold text-xs shadow-sm">۲</div>
                             <div class="text-xs font-extrabold" id="medalCountSilver">0</div>
                             <div class="text-[10px] text-[var(--text-secondary)]">نقره (سطح ۲)</div>
                         </div>
                         <div class="p-2.5 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border-subtle)] space-y-1">
-                            <div class="w-7 h-7 rounded-full medal-bronze mx-auto flex items-center justify-center text-zinc-900 font-extrabold text-xs shadow-xs">۳</div>
+                            <div class="w-7 h-7 rounded-full medal-bronze mx-auto flex items-center justify-center text-zinc-900 font-extrabold text-xs shadow-sm">۳</div>
                             <div class="text-xs font-extrabold" id="medalCountBronze">0</div>
                             <div class="text-[10px] text-[var(--text-secondary)]">برنز (سطح ۳)</div>
                         </div>
@@ -786,7 +801,7 @@
 
                     <!-- Switch / Login with Existing ST-XXXX ID -->
                     <div class="flex items-center gap-1.5 p-1.5 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)]">
-                        <input id="inputLinkDeviceId" type="text" maxlength="10" placeholder="آی‌دی اکانت اصلی شما (مثلاً ST-4821)"
+                        <input id="inputLinkDeviceId" type="text" maxlength="10" dir="ltr" placeholder="آی‌دی اکانت اصلی شما (مثلاً ST-4821)"
                             class="flex-1 bg-transparent px-2 py-1 text-xs font-mono-en font-bold uppercase text-[var(--text-primary)] focus:outline-none" />
                         <button onclick="app.linkAccountById()" class="px-3 py-1.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-bold hover:opacity-90 transition">
                             ورود به این اکانت
@@ -806,7 +821,7 @@
                     </div>
 
                     <div id="importCodeBox" class="hidden flex items-center gap-1.5 p-1.5 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)]">
-                        <input id="inputTransferToken" type="text" placeholder="کد پشتیبان کپی‌شده را اینجا الصاق کنید..."
+                        <input id="inputTransferToken" type="text" dir="ltr" placeholder="کد پشتیبان کپی‌شده را اینجا الصاق کنید..."
                             class="flex-1 bg-transparent px-2 py-1 text-[11px] font-mono-en text-[var(--text-primary)] focus:outline-none" />
                         <button onclick="app.importAccountTransferCode()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">
                             اعمال
@@ -934,10 +949,12 @@
                             <span>چرخش</span>
                         </button>
                         <div class="h-4 w-[1px] bg-white/20 dark:bg-zinc-900/20 mx-0.5"></div>
-                        <button onclick="app.nudgePendingWall(0, -1)" class="w-7 h-7 rounded-lg bg-white/10 dark:bg-zinc-900/10 flex items-center justify-center text-xs" title="چپ"><i class="ph-bold ph-caret-left"></i></button>
-                        <button onclick="app.nudgePendingWall(-1, 0)" class="w-7 h-7 rounded-lg bg-white/10 dark:bg-zinc-900/10 flex items-center justify-center text-xs" title="بالا"><i class="ph-bold ph-caret-up"></i></button>
-                        <button onclick="app.nudgePendingWall(1, 0)" class="w-7 h-7 rounded-lg bg-white/10 dark:bg-zinc-900/10 flex items-center justify-center text-xs" title="پایین"><i class="ph-bold ph-caret-down"></i></button>
-                        <button onclick="app.nudgePendingWall(0, 1)" class="w-7 h-7 rounded-lg bg-white/10 dark:bg-zinc-900/10 flex items-center justify-center text-xs" title="راست"><i class="ph-bold ph-caret-right"></i></button>
+                        <div class="flex items-center gap-1" dir="ltr">
+                            <button onclick="app.nudgePendingWall(0, -1)" class="w-7 h-7 rounded-lg bg-white/10 dark:bg-zinc-900/10 flex items-center justify-center text-xs" title="چپ"><i class="ph-bold ph-caret-left"></i></button>
+                            <button onclick="app.nudgePendingWall(-1, 0)" class="w-7 h-7 rounded-lg bg-white/10 dark:bg-zinc-900/10 flex items-center justify-center text-xs" title="بالا"><i class="ph-bold ph-caret-up"></i></button>
+                            <button onclick="app.nudgePendingWall(1, 0)" class="w-7 h-7 rounded-lg bg-white/10 dark:bg-zinc-900/10 flex items-center justify-center text-xs" title="پایین"><i class="ph-bold ph-caret-down"></i></button>
+                            <button onclick="app.nudgePendingWall(0, 1)" class="w-7 h-7 rounded-lg bg-white/10 dark:bg-zinc-900/10 flex items-center justify-center text-xs" title="راست"><i class="ph-bold ph-caret-right"></i></button>
+                        </div>
                         <button onclick="app.cancelPendingWall()" class="w-7 h-7 rounded-lg text-rose-400 hover:bg-rose-500/20 flex items-center justify-center text-xs" title="انصراف">
                             <i class="ph-bold ph-x"></i>
                         </button>
@@ -1005,7 +1022,7 @@
                     <div id="chessStage" class="w-full h-full grid grid-cols-8 grid-rows-8 relative touch-none"></div>
 
                     <!-- Pawn Promotion Modal Overlay -->
-                    <div id="chessPromoOverlay" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-xs flex flex-col items-center justify-center p-4 gap-3">
+                    <div id="chessPromoOverlay" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center p-4 gap-3">
                         <div class="text-white text-xs font-extrabold">انتخاب مهره برای ارتقای پیاده:</div>
                         <div class="flex items-center gap-2" id="chessPromoButtons"></div>
                     </div>
@@ -1023,7 +1040,7 @@
             </div>
 
             <!-- Move History Strip -->
-            <div id="chessMoveLog" class="w-full max-w-[400px] mt-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[11px] font-mono-en text-[var(--text-secondary)] truncate text-left">
+            <div id="chessMoveLog" dir="ltr" class="w-full max-w-[400px] mt-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[11px] font-mono-en text-[var(--text-secondary)] truncate text-left">
                 آماده شروع بازی شطرنج...
             </div>
 
@@ -1032,7 +1049,7 @@
     </main>
 
     <!-- ==================== FRIEND PROFILE & MEDALS VIEWER MODAL ==================== -->
-    <div id="modalFriendInspect" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modalFriendInspect" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
                 <div>
@@ -1055,7 +1072,7 @@
     </div>
 
     <!-- ==================== VICTORY MODAL ==================== -->
-    <div id="modalVictory" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modalVictory" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl space-y-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-2xl">
                 <i class="ph-bold ph-trophy"></i>
@@ -1077,7 +1094,7 @@
     </div>
 
     <!-- ==================== HELP MODAL ==================== -->
-    <div id="modalHelp" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modalHelp" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
                 <h3 class="text-base font-extrabold">راهنمای بازی و دیوارگذاری دقیق</h3>
@@ -1111,7 +1128,7 @@
     </div>
 
     <!-- ==================== CONFIRM LEAVE MODAL ==================== -->
-    <div id="modalConfirmLeave" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modalConfirmLeave" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-3xl max-w-xs w-full p-5 text-center space-y-4 shadow-2xl">
             <div class="font-extrabold text-sm">خروج از مسابقه فعلی؟</div>
             <p class="text-xs text-[var(--text-secondary)]">با بازگشت به لابی، بازی فعلی پایان می‌یابد.</p>
@@ -1123,7 +1140,7 @@
     </div>
 
     <!-- ==================== MINIMAL TOAST ==================== -->
-    <div id="toastBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-200 opacity-0 translate-y-2">
+    <div id="toastBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-200 opacity-0 translate-y-2">
         <div class="px-4 py-2 rounded-2xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-bold text-xs shadow-lg flex items-center gap-2">
             <span id="toastText">پیام</span>
         </div>
@@ -1145,7 +1162,7 @@
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
                     if (AudioCtx) this.ctx = new AudioCtx();
                 }
-                if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+                if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
             }
             playTone(freq, type = 'sine', duration = 0.08, vol = 0.1, slideFreq = null) {
                 if (!this.enabled) return;
@@ -1191,18 +1208,6 @@
             const detailStroke = isWhite ? '#18181B' : '#E5E7EB';
             const rimClass = isWhite ? 'chess-piece-svg piece-white' : 'chess-piece-svg piece-black';
             return `<svg viewBox="0 0 45 45" class="${rimClass}">
-                <defs>
-                    <linearGradient id="wPieceGrad" x1="20%" y1="0%" x2="85%" y2="100%">
-                        <stop offset="0%" stop-color="#FFFFFF"/>
-                        <stop offset="60%" stop-color="#F5F3EC"/>
-                        <stop offset="100%" stop-color="#DDD9CE"/>
-                    </linearGradient>
-                    <linearGradient id="bPieceGrad" x1="20%" y1="0%" x2="85%" y2="100%">
-                        <stop offset="0%" stop-color="#434752"/>
-                        <stop offset="50%" stop-color="#22252C"/>
-                        <stop offset="100%" stop-color="#101216"/>
-                    </linearGradient>
-                </defs>
                 <g fill="${fillUrl}" stroke="${outerStroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     ${bodyPaths}
                 </g>
@@ -1398,6 +1403,33 @@
                 this.personalPeer = null;
                 this.globalHubPeer = null;
                 this.hubConnections = [];
+                this._hubConnectPending = false;
+                this._gasSyncInFlight = false;
+                this._linkAccountTimer = null;
+                this._awardedMatchIds = new Set();
+                this._seenInviteIds = new Set();
+                this._wallCacheKey = '';
+                this._wallCache = new Map();
+                this._hBlocked = new Uint8Array(ROWS * COLS);
+                this._vBlocked = new Uint8Array(ROWS * COLS);
+                this._edgeMapKey = '';
+                this._bfsVisited = new Uint32Array(ROWS * COLS);
+                this._bfsStamp = 1;
+                this._bfsQueue = new Int16Array(ROWS * COLS);
+                this._bfsDist = new Int16Array(ROWS * COLS);
+                this._boardStaticBuilt = false;
+                this._boardCells = null;
+                this._boardMoveDots = null;
+                this._boardPawnEls = null;
+                this._ghostEl = null;
+                this._validMovesCacheKey = '';
+                this._validMovesCache = [];
+                this._chessStaticBuilt = false;
+                this._chessCells = null;
+                this._chessDots = null;
+                this._lastHeaderSchedText = '';
+                this._lastHeaderSchedVisible = null;
+                this._lastNavSchedCount = -1;
 
                 // Networking for Active Match
                 this.isOnlineMatch = false;
@@ -1449,13 +1481,34 @@
             }
 
             // =========================================================================
-            // AUTOMATIC LOCALSTORAGE ACCOUNT PERSISTENCE (ZERO LOGIN NEEDED)
+            // SAFE HTML ESCAPING & AUTOMATIC LOCALSTORAGE ACCOUNT PERSISTENCE
             // =========================================================================
+            escapeHtml(val) {
+                return String(val ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            escapeAttrArg(val) {
+                return String(val ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            }
+
             loadAccountFromStorage() {
                 try {
                     const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
                     if (!raw) return null;
-                    return JSON.parse(raw);
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== 'object') return null;
+                    if (parsed.profile && typeof parsed.profile === 'object') {
+                        if (!Array.isArray(parsed.profile.busySlots)) parsed.profile.busySlots = [];
+                        if (!Array.isArray(parsed.profile.medals)) parsed.profile.medals = [];
+                    }
+                    if (!Array.isArray(parsed.friends)) parsed.friends = undefined;
+                    if (!Array.isArray(parsed.scheduledMatches)) parsed.scheduledMatches = [];
+                    return parsed;
                 } catch (e) {
                     return null;
                 }
@@ -1486,8 +1539,14 @@
                         this.publicUsersMap.set(this.myUserId, { ...this.profile, online: true });
                         probePeer.on('connection', (conn) => {
                             this.hubConnections.push(conn);
+                            conn.on('close', () => {
+                                this.hubConnections = this.hubConnections.filter(c => c !== conn);
+                            });
+                            conn.on('error', () => {
+                                this.hubConnections = this.hubConnections.filter(c => c !== conn);
+                            });
                             conn.on('data', (msg) => {
-                                if (msg && msg.type === 'ANNOUNCE_USER' && msg.profile) {
+                                if (msg && msg.type === 'ANNOUNCE_USER' && msg.profile && msg.profile.id) {
                                     this.publicUsersMap.set(msg.profile.id, { ...msg.profile, online: true });
                                     this.mergeDiscoveredUser(msg.profile);
                                     // Broadcast updated directory to all connected players
@@ -1501,35 +1560,73 @@
                     });
 
                     probePeer.on('error', () => {
-                        // Hub already exists; connect to it as a client using our personalPeer
-                        setTimeout(() => {
-                            if (!this.personalPeer || !this.personalPeer.open) return;
-                            const conn = this.personalPeer.connect(hubId, { reliable: true });
-                            conn.on('open', () => {
-                                conn.send({ type: 'ANNOUNCE_USER', profile: this.profile });
-                            });
-                            conn.on('data', (msg) => {
-                                if (msg && msg.type === 'DIRECTORY_SYNC' && Array.isArray(msg.users)) {
-                                    msg.users.forEach(u => {
-                                        if (u && u.id && u.id !== this.myUserId) {
-                                            this.publicUsersMap.set(u.id, u);
-                                            this.mergeDiscoveredUser(u);
-                                        }
-                                    });
-                                }
-                            });
-                        }, 1500);
+                        // Hub already exists or cannot host; destroy probe peer cleanly and connect as client once personalPeer is open
+                        try { probePeer.destroy(); } catch (e) {}
+                        this._hubConnectPending = true;
+                        this.connectToDiscoveryHubIfReady();
                     });
                 } catch (e) {}
+            }
+
+            connectToDiscoveryHubIfReady() {
+                if (!this._hubConnectPending || !this.personalPeer || !this.personalPeer.open) return;
+                this._hubConnectPending = false;
+                try {
+                    const conn = this.personalPeer.connect('stenka-global-radar-hub-v2', { reliable: true });
+                    this._hubClientConn = conn;
+                    conn.on('open', () => {
+                        conn.send({ type: 'ANNOUNCE_USER', profile: this.profile });
+                    });
+                    conn.on('data', (msg) => {
+                        if (msg && msg.type === 'DIRECTORY_SYNC' && Array.isArray(msg.users)) {
+                            msg.users.forEach(u => {
+                                if (u && u.id && u.id !== this.myUserId) {
+                                    this.publicUsersMap.set(u.id, u);
+                                    this.mergeDiscoveredUser(u);
+                                }
+                            });
+                        }
+                    });
+                    conn.on('close', () => {
+                        if (this._hubClientConn === conn) this._hubClientConn = null;
+                    });
+                    conn.on('error', () => {
+                        if (this._hubClientConn === conn) this._hubClientConn = null;
+                    });
+                } catch (e) {}
+            }
+
+            announceProfileToHub() {
+                if (this.globalHubPeer) {
+                    this.publicUsersMap.set(this.myUserId, { ...this.profile, online: true });
+                    const allUsers = Array.from(this.publicUsersMap.values());
+                    this.hubConnections.forEach(c => {
+                        if (c && c.open) c.send({ type: 'DIRECTORY_SYNC', users: allUsers });
+                    });
+                } else if (this._hubClientConn && this._hubClientConn.open) {
+                    this._hubClientConn.send({ type: 'ANNOUNCE_USER', profile: this.profile });
+                }
             }
 
             mergeDiscoveredUser(u) {
                 const fIdx = this.friends.findIndex(f => f.id === u.id);
                 if (fIdx !== -1) {
-                    this.friends[fIdx] = { ...this.friends[fIdx], ...u, online: true };
-                    this.saveAccountToStorage();
-                    if (this.mainView === 'friends') this.renderFriendsList();
+                    const prev = this.friends[fIdx];
+                    const next = { ...prev, ...u, online: true };
+                    if (
+                        prev.name !== next.name ||
+                        prev.online !== next.online ||
+                        prev.dndImmediate !== next.dndImmediate ||
+                        (prev.updatedAt || 0) !== (next.updatedAt || 0) ||
+                        JSON.stringify(prev.busySlots || []) !== JSON.stringify(next.busySlots || []) ||
+                        (prev.medals || []).length !== (next.medals || []).length
+                    ) {
+                        this.friends[fIdx] = next;
+                        this.saveAccountToStorage();
+                        return true;
+                    }
                 }
+                return false;
             }
 
             // =========================================================================
@@ -1599,7 +1696,8 @@
             }
 
             async pullFromGasBackend() {
-                if (!this.gasWebAppUrl) return;
+                if (!this.gasWebAppUrl || this._gasSyncInFlight) return;
+                this._gasSyncInFlight = true;
                 try {
                     const url = `${this.gasWebAppUrl}?action=sync&userId=${encodeURIComponent(this.myUserId)}&t=${Date.now()}`;
                     const res = await fetch(url);
@@ -1619,16 +1717,18 @@
 
                     // 1. Update Public Users Directory & Friends' Busy Slots / Medals
                     if (Array.isArray(data.users)) {
+                        let anyFriendChanged = false;
                         data.users.forEach(u => {
                             if (u && u.id && u.id !== this.myUserId) {
                                 this.publicUsersMap.set(u.id, u);
-                                this.mergeDiscoveredUser(u);
+                                if (this.mergeDiscoveredUser(u)) anyFriendChanged = true;
                             }
                         });
-                        if (this.mainView === 'friends') this.renderFriendsList();
+                        if (anyFriendChanged && this.mainView === 'friends') this.renderFriendsList();
                     }
 
-                    // 2. Sync Scheduled Matches (Invites & Confirmations)
+                    // 2. Sync Scheduled Matches (Invites & Confirmations — monotonic status progression)
+                    const statusRank = { pending: 0, confirmed: 1, started: 2 };
                     if (Array.isArray(data.schedules)) {
                         let schedChanged = false;
                         data.schedules.forEach(remoteSch => {
@@ -1644,16 +1744,20 @@
                                     );
                                     this.showToast(`درخواست زمان‌بندی جدید از طرف ${remoteSch.hostName}`);
                                 }
-                            } else if (this.scheduledMatches[localIdx].status !== remoteSch.status) {
+                            } else {
                                 const prevStatus = this.scheduledMatches[localIdx].status;
-                                this.scheduledMatches[localIdx] = { ...this.scheduledMatches[localIdx], ...remoteSch };
-                                schedChanged = true;
-                                if (prevStatus === 'pending' && remoteSch.status === 'confirmed') {
-                                    this.sendSystemNotification(
-                                        'تایید زمان‌بندی مسابقه!',
-                                        `${remoteSch.opponentName} درخواست بازی ${remoteSch.gameTitle} در ساعت ${remoteSch.timeStr} را قبول کرد.`
-                                    );
-                                    this.showToast(`${remoteSch.opponentName} زمان مسابقه را تایید کرد!`);
+                                const prevRank = statusRank[prevStatus] ?? 0;
+                                const remoteRank = statusRank[remoteSch.status] ?? 0;
+                                if (remoteRank > prevRank) {
+                                    this.scheduledMatches[localIdx] = { ...this.scheduledMatches[localIdx], ...remoteSch };
+                                    schedChanged = true;
+                                    if (prevStatus === 'pending' && remoteSch.status === 'confirmed') {
+                                        this.sendSystemNotification(
+                                            'تایید زمان‌بندی مسابقه!',
+                                            `${remoteSch.opponentName} درخواست بازی ${remoteSch.gameTitle} در ساعت ${remoteSch.timeStr} را قبول کرد.`
+                                        );
+                                        this.showToast(`${remoteSch.opponentName} زمان مسابقه را تایید کرد!`);
+                                    }
                                 }
                             }
                         });
@@ -1663,15 +1767,18 @@
                         }
                     }
 
-                    // 3. Process Recent Direct Invites
+                    // 3. Process Recent Direct Invites (ignore expired or already handled invites)
                     if (Array.isArray(data.invites)) {
                         data.invites.forEach(inv => {
-                            if (inv && inv.toId === this.myUserId) {
-                                this.handleDirectSocialMessage({ type: 'DIRECT_CHALLENGE', invite: inv });
-                            }
+                            if (!inv || inv.toId !== this.myUserId) return;
+                            if (inv.id && this._seenInviteIds.has(inv.id)) return;
+                            if (inv.createdAt && (Date.now() - inv.createdAt > 120000)) return;
+                            this.handleDirectSocialMessage({ type: 'DIRECT_CHALLENGE', invite: inv });
                         });
                     }
-                } catch (e) {}
+                } catch (e) {} finally {
+                    this._gasSyncInFlight = false;
+                }
             }
 
             // =========================================================================
@@ -1770,21 +1877,30 @@
                 try {
                     if (this.personalPeer) {
                         try { this.personalPeer.destroy(); } catch (e) {}
+                        this.personalPeer = null;
                     }
                     const cleanId = this.myUserId.toLowerCase().replace(/[^a-z0-9]/g, '');
-                    this.personalPeer = new Peer(`stenka-user-${cleanId}`);
-                    this.personalPeer.on('connection', (conn) => {
+                    const primaryPeer = new Peer(`stenka-user-${cleanId}`);
+                    this.personalPeer = primaryPeer;
+
+                    primaryPeer.on('open', () => {
+                        this.connectToDiscoveryHubIfReady();
+                    });
+                    primaryPeer.on('connection', (conn) => {
                         conn.on('data', (msg) => {
                             this.handleDirectSocialMessage(msg, conn);
                         });
                     });
                     // If our primary ID is already open on our other device (e.g. Phone is open while opening Laptop),
-                    // create a companion peer and sync live with our other device!
-                    this.personalPeer.on('error', (err) => {
-                        if (err && err.type === 'unavailable-id') {
-                            this.personalPeer = new Peer();
-                            this.personalPeer.on('open', () => {
-                                const syncConn = this.personalPeer.connect(`stenka-user-${cleanId}`, { reliable: true });
+                    // destroy failed peer cleanly, create a companion peer, and sync live with our other device!
+                    primaryPeer.on('error', (err) => {
+                        if (err && err.type === 'unavailable-id' && this.personalPeer === primaryPeer) {
+                            try { primaryPeer.destroy(); } catch (e) {}
+                            const companion = new Peer();
+                            this.personalPeer = companion;
+                            companion.on('open', () => {
+                                this.connectToDiscoveryHubIfReady();
+                                const syncConn = companion.connect(`stenka-user-${cleanId}`, { reliable: true });
                                 syncConn.on('open', () => {
                                     syncConn.send({ type: 'REQUEST_ACCOUNT_SNAPSHOT' });
                                 });
@@ -1792,12 +1908,30 @@
                                     this.handleDirectSocialMessage(msg, syncConn);
                                 });
                             });
-                            this.personalPeer.on('connection', (conn) => {
+                            companion.on('connection', (conn) => {
                                 conn.on('data', (msg) => this.handleDirectSocialMessage(msg, conn));
                             });
                         }
                     });
                 } catch (e) {}
+            }
+
+            sendDirectPeerPayload(targetUserId, payload, onReply = null) {
+                if (!this.personalPeer || !this.personalPeer.open || !targetUserId) return false;
+                try {
+                    const cleanTarget = String(targetUserId).toLowerCase().replace(/[^a-z0-9]/g, '');
+                    if (!cleanTarget) return false;
+                    const conn = this.personalPeer.connect(`stenka-user-${cleanTarget}`, { reliable: true });
+                    conn.on('open', () => {
+                        conn.send(payload);
+                    });
+                    if (onReply) {
+                        conn.on('data', onReply);
+                    }
+                    return true;
+                } catch (e) {
+                    return false;
+                }
             }
 
             handleDirectSocialMessage(msg, conn = null) {
@@ -1831,8 +1965,10 @@
                         }
                         return;
                     }
-                    // Avoid duplicate challenge popup for same invite id
+                    // Avoid duplicate/re-appearing challenge popup for same invite id
+                    if (msg.invite.id && this._seenInviteIds.has(msg.invite.id)) return;
                     if (this.incomingInvite && this.incomingInvite.id === msg.invite.id) return;
+                    if (msg.invite.id) this._seenInviteIds.add(msg.invite.id);
                     this.receiveIncomingChallenge(msg.invite);
                 } else if (msg.type === 'CHALLENGE_BUSY_REJECT') {
                     sfx.error();
@@ -1911,7 +2047,9 @@
             }
 
             async syncMyProfileToCloud() {
+                this.profile.updatedAt = Date.now();
                 this.saveAccountToStorage();
+                this.announceProfileToHub();
                 this.syncMyProfileToGas();
                 if (!this.db || !this.fbUser) return;
                 try {
@@ -1921,7 +2059,7 @@
                             ...this.profile,
                             friends: this.friends,
                             online: true,
-                            updatedAt: Date.now()
+                            updatedAt: this.profile.updatedAt
                         })
                     });
                 } catch (e) {}
@@ -1932,6 +2070,7 @@
             // =========================================================================
             mergeOwnProfileFromRemote(remoteProf) {
                 if (!remoteProf) return;
+                let changed = false;
                 // Merge medals without duplicates
                 if (Array.isArray(remoteProf.medals)) {
                     const existingIds = new Set(this.profile.medals.map(m => m.id || m.title));
@@ -1939,23 +2078,30 @@
                         const key = m.id || m.title;
                         if (!existingIds.has(key)) {
                             this.profile.medals.push(m);
+                            existingIds.add(key);
+                            changed = true;
                         }
                     });
                 }
-                if (Array.isArray(remoteProf.busySlots) && remoteProf.updatedAt > (this.profile.updatedAt || 0)) {
+                if (Array.isArray(remoteProf.busySlots) && (remoteProf.updatedAt || 0) > (this.profile.updatedAt || 0)) {
                     this.profile.busySlots = remoteProf.busySlots;
                     this.profile.dndImmediate = !!remoteProf.dndImmediate;
                     this.profile.name = remoteProf.name || this.profile.name;
+                    this.profile.updatedAt = remoteProf.updatedAt;
                     this.playerName = this.profile.name;
+                    changed = true;
                 }
                 if (Array.isArray(remoteProf.friends)) {
                     const fIds = new Set(this.friends.map(f => f.id));
                     remoteProf.friends.forEach(rf => {
                         if (rf && rf.id && !fIds.has(rf.id)) {
                             this.friends.push(rf);
+                            fIds.add(rf.id);
+                            changed = true;
                         }
                     });
                 }
+                if (!changed) return;
                 this.saveAccountToStorage();
                 this.updateIdentityBadges();
                 if (this.mainView === 'profile') this.renderProfileView();
@@ -2030,26 +2176,23 @@
                 }
 
                 // 4. Live PeerJS P2P Fetch (if the other device e.g. Phone is currently open!)
-                const cleanTarget = targetId.toLowerCase().replace(/[^a-z0-9]/g, '');
                 let syncedViaP2P = false;
-                try {
-                    if (this.personalPeer && this.personalPeer.open) {
-                        const conn = this.personalPeer.connect(`stenka-user-${cleanTarget}`, { reliable: true });
-                        conn.on('open', () => {
-                            conn.send({ type: 'REQUEST_ACCOUNT_SNAPSHOT' });
-                        });
-                        conn.on('data', (msg) => {
-                            if (msg && msg.type === 'ACCOUNT_SNAPSHOT_DATA' && msg.profile) {
-                                syncedViaP2P = true;
-                                this.applyFullAccountSnapshot(msg.profile, msg.friends, msg.scheduledMatches);
-                                document.getElementById('inputLinkDeviceId').value = '';
-                            }
-                        });
+                this.sendDirectPeerPayload(
+                    targetId,
+                    { type: 'REQUEST_ACCOUNT_SNAPSHOT' },
+                    (msg) => {
+                        if (msg && msg.type === 'ACCOUNT_SNAPSHOT_DATA' && msg.profile) {
+                            syncedViaP2P = true;
+                            clearTimeout(this._linkAccountTimer);
+                            this.applyFullAccountSnapshot(msg.profile, msg.friends, msg.scheduledMatches);
+                            document.getElementById('inputLinkDeviceId').value = '';
+                        }
                     }
-                } catch (e) {}
+                );
 
                 // 5. Fallback: Switch this device's ID directly to targetId so both devices share the exact same ID
-                setTimeout(() => {
+                clearTimeout(this._linkAccountTimer);
+                this._linkAccountTimer = setTimeout(() => {
                     if (!syncedViaP2P && this.myUserId !== targetId) {
                         this.profile.id = targetId;
                         this.applyFullAccountSnapshot(this.profile, this.friends, this.scheduledMatches);
@@ -2086,8 +2229,18 @@
                 }
                 try {
                     const bundle = JSON.parse(decodeURIComponent(atob(raw)));
-                    if (bundle && bundle.p && bundle.p.id) {
-                        this.applyFullAccountSnapshot(bundle.p, bundle.f || [], bundle.s || []);
+                    if (bundle && bundle.p && typeof bundle.p.id === 'string' && bundle.p.id.trim()) {
+                        const safeProfile = {
+                            ...bundle.p,
+                            id: bundle.p.id.trim().toUpperCase().slice(0, 14),
+                            name: String(bundle.p.name || 'USER').trim().toUpperCase().slice(0, 14),
+                            dndImmediate: !!bundle.p.dndImmediate,
+                            busySlots: Array.isArray(bundle.p.busySlots) ? bundle.p.busySlots : [],
+                            medals: Array.isArray(bundle.p.medals) ? bundle.p.medals : []
+                        };
+                        const safeFriends = Array.isArray(bundle.f) ? bundle.f.filter(x => x && x.id && x.name) : [];
+                        const safeSchedules = Array.isArray(bundle.s) ? bundle.s.filter(x => x && x.id && x.targetTimestamp) : [];
+                        this.applyFullAccountSnapshot(safeProfile, safeFriends, safeSchedules);
                         document.getElementById('inputTransferToken').value = '';
                         document.getElementById('importCodeBox').classList.add('hidden');
                     } else {
@@ -2103,20 +2256,17 @@
                 try {
                     const usersCol = collection(this.db, 'artifacts', this.appId, 'public', 'data', 'stenka_users');
                     onSnapshot(usersCol, (snap) => {
+                        let anyChanged = false;
                         snap.forEach((d) => {
                             try {
                                 const data = JSON.parse(d.data().payload);
                                 if (data && data.id && data.id !== this.myUserId) {
                                     this.publicUsersMap.set(data.id, data);
-                                    // Update friend if in friends list
-                                    const fIdx = this.friends.findIndex(f => f.id === data.id);
-                                    if (fIdx !== -1) {
-                                        this.friends[fIdx] = { ...this.friends[fIdx], ...data };
-                                    }
+                                    if (this.mergeDiscoveredUser(data)) anyChanged = true;
                                 }
                             } catch (e) {}
                         });
-                        if (this.mainView === 'friends') this.renderFriendsList();
+                        if (anyChanged && this.mainView === 'friends') this.renderFriendsList();
                     }, () => {});
 
                     const invitesRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'stenka_invites', this.myUserId);
@@ -2143,11 +2293,11 @@
                 if (!document.getElementById('screenWaitingRoom').classList.contains('hidden')) {
                     if (this.fbUnsub) { this.fbUnsub(); this.fbUnsub = null; }
                     if (this.peer) { this.peer.destroy(); this.peer = null; }
+                    this.hostConnections = [];
+                    this.clientConn = null;
+                    this.lobbyState = null;
                     this.isOnlineMatch = false;
-                    document.getElementById('screenWaitingRoom').classList.add('hidden');
-                    document.getElementById('mainNavBar').classList.remove('hidden');
-                    document.getElementById('btnBackToLobby').classList.add('hidden');
-                    document.getElementById('btnBackToLobby').classList.remove('flex');
+                    this.showScreen('lobby');
                 }
                 this.mainView = view;
                 const views = {
@@ -2389,10 +2539,10 @@
                     row.className = 'flex items-center justify-between px-3 py-2 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border-subtle)]';
                     row.innerHTML = `
                         <div class="flex items-center gap-2.5">
-                            <span class="w-6 h-6 rounded-full ${badgeCls} flex items-center justify-center text-zinc-900 font-extrabold text-[11px] shrink-0">${m.rank}</span>
+                            <span class="w-6 h-6 rounded-full ${badgeCls} flex items-center justify-center text-zinc-900 font-extrabold text-[11px] shrink-0">${this.escapeHtml(m.rank)}</span>
                             <div>
-                                <div class="text-xs font-bold">${m.title}</div>
-                                <div class="text-[10px] text-[var(--text-secondary)]">${m.levelLabel} · ${m.dateText || ''}</div>
+                                <div class="text-xs font-bold">${this.escapeHtml(m.title)}</div>
+                                <div class="text-[10px] text-[var(--text-secondary)]">${this.escapeHtml(m.levelLabel)} · ${this.escapeHtml(m.dateText || '')}</div>
                             </div>
                         </div>
                         <i class="ph-bold ph-seal-check text-amber-500 text-base"></i>
@@ -2412,11 +2562,12 @@
                         item.innerHTML = `
                             <div class="flex items-center gap-2">
                                 <i class="ph-bold ph-clock text-rose-500"></i>
-                                <span class="font-bold">${DAY_NAMES_FA[s.day] || ''}</span>
-                                <span class="font-mono-en text-[11px] text-[var(--text-secondary)]">${s.start} تا ${s.end}</span>
+                                <span class="font-bold">${this.escapeHtml(DAY_NAMES_FA[s.day] || '')}</span>
+                                <span class="font-mono-en text-[11px] text-[var(--text-secondary)]">${this.escapeHtml(s.start)} تا ${this.escapeHtml(s.end)}</span>
                             </div>
-                            <button onclick="app.removeBusySlot('${s.id}')" class="text-rose-500 hover:opacity-75 text-xs font-bold">حذف</button>
+                            <button class="text-rose-500 hover:opacity-75 text-xs font-bold">حذف</button>
                         `;
+                        item.querySelector('button').onclick = () => this.removeBusySlot(s.id);
                         busyEl.appendChild(item);
                     });
                 }
@@ -2460,9 +2611,15 @@
                 }
 
                 const already = this.friends.find(f => f.id === foundUser.id);
+                if (foundUser.id === this.myUserId) {
+                    this.showToast('نمی‌توانید آی‌دی خودتان را به لیست دوستان اضافه کنید');
+                    document.getElementById('inputSearchFriend').value = '';
+                    resBox.classList.add('hidden');
+                    return;
+                }
                 if (!already) {
                     this.friends.unshift(foundUser);
-                    this.saveAccountToStorage();
+                    this.syncMyProfileToCloud();
                     this.showToast(`${foundUser.name} (${foundUser.id}) به لیست دوستان اضافه شد!`);
                 } else {
                     this.showToast(`${foundUser.name} در لیست دوستان شما وجود دارد`);
@@ -2471,7 +2628,6 @@
                 document.getElementById('inputSearchFriend').value = '';
                 resBox.classList.add('hidden');
                 this.renderFriendsList();
-                this.populateScheduleFriendsDropdown();
             }
 
             renderFriendsList() {
@@ -2482,47 +2638,55 @@
                 const now = new Date();
                 this.friends.forEach(fr => {
                     const busyStatus = this.isUserBusyAt(fr, now);
+                    const safeName = this.escapeHtml(fr.name);
+                    const safeId = this.escapeHtml(fr.id);
+                    const safeReason = this.escapeHtml(busyStatus.reason || '');
                     const card = document.createElement('div');
                     card.className = 'p-3.5 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border-subtle)] space-y-2.5';
 
                     const statusBadge = busyStatus.busy
-                        ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-bold" title="${busyStatus.reason}">عدم امکان بازی (${busyStatus.reason})</span>`
+                        ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-bold" title="${safeReason}">عدم امکان بازی (${safeReason})</span>`
                         : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">در دسترس</span>`;
 
                     card.innerHTML = `
                         <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2.5 cursor-pointer" onclick="app.inspectFriendModal('${fr.id}')">
+                            <div class="js-inspect-friend flex items-center gap-2.5 cursor-pointer">
                                 <div class="w-9 h-9 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] flex items-center justify-center font-mono-en font-extrabold text-xs">
-                                    ${fr.name.substring(0, 2)}
+                                    ${this.escapeHtml(String(fr.name || '').substring(0, 2))}
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-1.5">
-                                        <span class="font-mono-en font-extrabold text-xs">${fr.name}</span>
-                                        <span class="text-[10px] font-mono-en text-[var(--text-muted)]">(${fr.id})</span>
+                                        <span class="font-mono-en font-extrabold text-xs">${safeName}</span>
+                                        <span class="text-[10px] font-mono-en text-[var(--text-muted)]">(${safeId})</span>
                                     </div>
                                     <div class="mt-0.5">${statusBadge}</div>
                                 </div>
                             </div>
-                            <button onclick="app.inspectFriendModal('${fr.id}')" class="w-8 h-8 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]" title="مشاهده مدال‌ها و ساعات حضور">
+                            <button class="js-inspect-btn w-8 h-8 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]" title="مشاهده مدال‌ها و ساعات حضور">
                                 <i class="ph-bold ph-medal text-sm"></i>
                             </button>
                         </div>
 
                         <div class="grid grid-cols-3 gap-1.5 pt-1">
-                            <button onclick="app.sendDirectChallenge('${fr.id}', 'stenka')" class="py-2 px-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-bold flex items-center justify-center gap-1 hover:opacity-90 transition">
+                            <button class="js-ch-stenka py-2 px-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-bold flex items-center justify-center gap-1 hover:opacity-90 transition">
                                 <i class="ph-bold ph-wall"></i>
                                 <span>چالش استنکا</span>
                             </button>
-                            <button onclick="app.sendDirectChallenge('${fr.id}', 'chess')" class="py-2 px-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-bold flex items-center justify-center gap-1 hover:opacity-90 transition">
+                            <button class="js-ch-chess py-2 px-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-bold flex items-center justify-center gap-1 hover:opacity-90 transition">
                                 <i class="ph-bold ph-crown"></i>
                                 <span>چالش شطرنج</span>
                             </button>
-                            <button onclick="app.openScheduleWithFriend('${fr.id}')" class="py-2 px-2 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[11px] font-bold flex items-center justify-center gap-1 hover:border-zinc-400 transition">
+                            <button class="js-open-sched py-2 px-2 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[11px] font-bold flex items-center justify-center gap-1 hover:border-zinc-400 transition">
                                 <i class="ph-bold ph-calendar-plus"></i>
                                 <span>زمان‌بندی</span>
                             </button>
                         </div>
                     `;
+                    card.querySelector('.js-inspect-friend').onclick = () => this.inspectFriendModal(fr.id);
+                    card.querySelector('.js-inspect-btn').onclick = () => this.inspectFriendModal(fr.id);
+                    card.querySelector('.js-ch-stenka').onclick = () => this.sendDirectChallenge(fr.id, 'stenka');
+                    card.querySelector('.js-ch-chess').onclick = () => this.sendDirectChallenge(fr.id, 'chess');
+                    card.querySelector('.js-open-sched').onclick = () => this.openScheduleWithFriend(fr.id);
                     container.appendChild(card);
                 });
             }
@@ -2534,31 +2698,29 @@
                 document.getElementById('inspectFriendId').textContent = fr.id;
 
                 const busyBox = document.getElementById('inspectFriendBusy');
-                busyBox.innerHTML = '';
                 if (fr.dndImmediate) {
                     busyBox.innerHTML = `<div class="p-2 rounded-xl bg-rose-500/10 text-rose-600 text-xs font-bold">وضعیت «مزاحم نشوید» فعال است</div>`;
                 } else if (!fr.busySlots || fr.busySlots.length === 0) {
                     busyBox.innerHTML = `<div class="text-[11px] text-emerald-600 font-bold">تمام ساعات آزاد است</div>`;
                 } else {
-                    fr.busySlots.forEach(s => {
-                        busyBox.innerHTML += `<div class="px-2.5 py-1.5 rounded-lg bg-[var(--surface-muted)] text-[11px]">${DAY_NAMES_FA[s.day] || ''}: ${s.start} تا ${s.end}</div>`;
-                    });
+                    busyBox.innerHTML = fr.busySlots.map(s =>
+                        `<div class="px-2.5 py-1.5 rounded-lg bg-[var(--surface-muted)] text-[11px]">${this.escapeHtml(DAY_NAMES_FA[s.day] || '')}: ${this.escapeHtml(s.start)} تا ${this.escapeHtml(s.end)}</div>`
+                    ).join('');
                 }
 
                 const medalsBox = document.getElementById('inspectFriendMedals');
-                medalsBox.innerHTML = '';
                 if (!fr.medals || fr.medals.length === 0) {
                     medalsBox.innerHTML = `<div class="text-[11px] text-[var(--text-muted)]">هنوز مدالی ثبت نشده است</div>`;
                 } else {
-                    fr.medals.forEach(m => {
+                    medalsBox.innerHTML = fr.medals.map(m => {
                         const cls = m.rank === 1 ? 'medal-gold' : (m.rank === 2 ? 'medal-silver' : 'medal-bronze');
-                        medalsBox.innerHTML += `
+                        return `
                             <div class="flex items-center gap-2 p-2 rounded-xl bg-[var(--surface-muted)]">
-                                <span class="w-5 h-5 rounded-full ${cls} flex items-center justify-center text-zinc-900 font-extrabold text-[10px]">${m.rank}</span>
-                                <div class="text-xs font-bold">${m.title} <span class="text-[10px] text-[var(--text-secondary)]">(${m.levelLabel})</span></div>
+                                <span class="w-5 h-5 rounded-full ${cls} flex items-center justify-center text-zinc-900 font-extrabold text-[10px]">${this.escapeHtml(m.rank)}</span>
+                                <div class="text-xs font-bold">${this.escapeHtml(m.title)} <span class="text-[10px] text-[var(--text-secondary)]">(${this.escapeHtml(m.levelLabel)})</span></div>
                             </div>
                         `;
-                    });
+                    }).join('');
                 }
 
                 document.getElementById('modalFriendInspect').classList.remove('hidden');
@@ -2606,14 +2768,11 @@
                 this.showToast(`دعوت‌نامه مستقیم برای ${fr.name} ارسال شد!`);
 
                 // Send via PeerJS direct connection to friend's personal listener
-                try {
-                    const cleanTarget = fr.id.toLowerCase().replace(/[^a-z0-9]/g, '');
-                    const conn = this.personalPeer.connect(`stenka-user-${cleanTarget}`, { reliable: true });
-                    conn.on('open', () => {
-                        conn.send({ type: 'DIRECT_CHALLENGE', invite: inviteObj });
-                    });
-                    conn.on('data', (reply) => this.handleDirectSocialMessage(reply));
-                } catch (e) {}
+                this.sendDirectPeerPayload(
+                    fr.id,
+                    { type: 'DIRECT_CHALLENGE', invite: inviteObj },
+                    (reply) => this.handleDirectSocialMessage(reply)
+                );
 
                 // Also write to Cloud Invites if available
                 this.pushDirectInviteToGas(inviteObj);
@@ -2663,10 +2822,11 @@
 
                 if (inviteObj.gameType === 'chess') {
                     this.selectGameType('chess');
+                    this.chessFlipped = false;
                     this.startChessMatch([
                         { id: this.myUserId, name: this.profile.name, isBot: false },
                         { id: friendObj.id, name: friendObj.name, isBot: isSimulated }
-                    ], inviteObj.chessMins || 10, true);
+                    ], inviteObj.chessMins || 10, !isSimulated);
                 } else {
                     this.selectGameType('stenka');
                     const players = [
@@ -2674,7 +2834,7 @@
                         { id: friendObj.id, name: friendObj.name, isBot: isSimulated }
                     ];
                     this.state = this.createInitialGameState(players, inviteObj.mode || 'classic', inviteObj.wallLimit || 10);
-                    this.state.isFriendOnlineMatch = true;
+                    this.state.isFriendOnlineMatch = !isSimulated;
                     this.showScreen('game');
                     this.renderBoard();
                     this.startBlitzTimerIfNeeded();
@@ -2785,11 +2945,12 @@
                 this.pushScheduleToGas(matchObj);
                 this.showToast(`درخواست زمان‌بندی برای ${friendObj.name} ارسال شد`);
 
-                // If simulated friend, auto-accept in 1.5s and trigger confirmation notification!
+                // If simulated friend, auto-accept in 1.2s and trigger confirmation notification!
                 if (friendObj.isSimulatedFriend) {
                     setTimeout(() => {
                         matchObj.status = 'confirmed';
-                        this.renderScheduleView();
+                        this.saveAccountToStorage();
+                        if (this.mainView === 'schedule') this.renderScheduleView();
                         this.sendSystemNotification(
                             'تایید زمان‌بندی مسابقه!',
                             `${friendObj.name} درخواست بازی ${matchObj.gameTitle} در ساعت ${matchObj.timeStr} را قبول کرد. شمارش معکوس فعال شد!`
@@ -2797,13 +2958,7 @@
                         this.showToast(`${friendObj.name} زمان مسابقه را تایید کرد! شمارش معکوس فعال شد.`);
                     }, 1200);
                 } else {
-                    try {
-                        const cleanTarget = friendObj.id.toLowerCase().replace(/[^a-z0-9]/g, '');
-                        const conn = this.personalPeer.connect(`stenka-user-${cleanTarget}`, { reliable: true });
-                        conn.on('open', () => {
-                            conn.send({ type: 'SCHEDULE_INVITE', match: matchObj });
-                        });
-                    } catch (e) {}
+                    this.sendDirectPeerPayload(friendObj.id, { type: 'SCHEDULE_INVITE', match: matchObj });
                 }
             }
 
@@ -2816,23 +2971,27 @@
                 this.pushScheduleToGas(m);
                 this.sendSystemNotification('شمارش معکوس آغاز شد', `مسابقه ${m.gameTitle} در ساعت ${m.timeStr} تنظیم شد.`);
 
-                try {
-                    const cleanHost = m.hostId.toLowerCase().replace(/[^a-z0-9]/g, '');
-                    const conn = this.personalPeer.connect(`stenka-user-${cleanHost}`, { reliable: true });
-                    conn.on('open', () => {
-                        conn.send({ type: 'SCHEDULE_ACCEPTED', matchId: m.id, accepterName: this.profile.name });
-                    });
-                } catch (e) {}
+                this.sendDirectPeerPayload(m.hostId, {
+                    type: 'SCHEDULE_ACCEPTED',
+                    matchId: m.id,
+                    accepterName: this.profile.name
+                });
             }
 
             launchScheduledMatchNow(matchId) {
                 const m = this.scheduledMatches.find(s => s.id === matchId);
                 if (!m) return;
                 m.status = 'started';
-                const friendObj = this.friends.find(f => f.id === m.opponentId) || {
-                    id: m.opponentId,
-                    name: m.opponentName,
-                    isSimulatedFriend: m.isSimulatedFriend
+                this.saveAccountToStorage();
+                this.pushScheduleToGas(m);
+
+                const isMeHost = m.hostId === this.myUserId;
+                const oppId = isMeHost ? m.opponentId : m.hostId;
+                const oppName = isMeHost ? m.opponentName : m.hostName;
+                const friendObj = this.friends.find(f => f.id === oppId) || {
+                    id: oppId,
+                    name: oppName,
+                    isSimulatedFriend: !!m.isSimulatedFriend
                 };
 
                 const isChess = m.gameKey.startsWith('chess');
@@ -2842,42 +3001,55 @@
                     wallLimit: 10,
                     chessMins: m.gameKey === 'chess_blitz' ? 5 : 10
                 };
-                this.launchDirectAcceptedMatch(inviteObj, friendObj, !!friendObj.isSimulatedFriend);
+                if (!friendObj.isSimulatedFriend) {
+                    this.selectedMode = inviteObj.mode || this.selectedMode;
+                    this.desiredWallLimit = inviteObj.wallLimit;
+                    this.chessTimeLimitMins = inviteObj.chessMins;
+                    this.sendDirectChallenge(friendObj.id, inviteObj.gameType);
+                } else {
+                    this.launchDirectAcceptedMatch(inviteObj, friendObj, true);
+                }
             }
 
             startScheduleMonitorLoop() {
                 setInterval(() => {
                     const now = Date.now();
                     let nearestConfirmed = null;
+                    let dirty = false;
 
                     this.scheduledMatches.forEach(m => {
                         if (m.status !== 'confirmed') return;
                         const diffMs = m.targetTimestamp - now;
+                        const oppName = m.hostId === this.myUserId ? m.opponentName : m.hostName;
 
-                        if (!nearestConfirmed || m.targetTimestamp < nearestConfirmed.targetTimestamp) {
+                        // Ignore matches that are more than 1 hour past their start time in the header countdown pill
+                        if (diffMs > -60 * 60 * 1000 && (!nearestConfirmed || m.targetTimestamp < nearestConfirmed.targetTimestamp)) {
                             nearestConfirmed = m;
                         }
 
                         // 5-Minute Warning Notification (between 4m50s and 5m05s remaining, or if scheduled <5 mins away and not notified yet)
                         if (!m.notified5Min && diffMs > 0 && diffMs <= 5 * 60 * 1000) {
                             m.notified5Min = true;
+                            dirty = true;
                             this.sendSystemNotification(
                                 '۵ دقیقه تا شروع مسابقه!',
-                                `مسابقه ${m.gameTitle} با ${m.opponentName} کمتر از ۵ دقیقه دیگر آغاز می‌شود.`
+                                `مسابقه ${m.gameTitle} با ${oppName} کمتر از ۵ دقیقه دیگر آغاز می‌شود.`
                             );
-                            this.showToast(`یادآور: کمتر از ۵ دقیقه تا شروع بازی با ${m.opponentName}!`);
+                            this.showToast(`یادآور: کمتر از ۵ دقیقه تا شروع بازی با ${oppName}!`);
                         }
 
                         // Exact Start Time Notification
                         if (!m.notifiedStart && diffMs <= 0) {
                             m.notifiedStart = true;
+                            dirty = true;
                             this.sendSystemNotification(
                                 'زمان شروع مسابقه فرا رسید!',
-                                `مسابقه ${m.gameTitle} با ${m.opponentName} آماده شروع است.`
+                                `مسابقه ${m.gameTitle} با ${oppName} آماده شروع است.`
                             );
-                            this.showToast(`زمان بازی با ${m.opponentName} فرا رسید!`);
+                            this.showToast(`زمان بازی با ${oppName} فرا رسید!`);
                         }
                     });
+                    if (dirty) this.saveAccountToStorage();
 
                     // Update Header Countdown Pill
                     const headerBanner = document.getElementById('headerScheduleBanner');
@@ -2885,26 +3057,33 @@
                     const navBadge = document.getElementById('navScheduleBadge');
 
                     const activeCount = this.scheduledMatches.filter(m => m.status === 'confirmed' || m.status === 'pending').length;
-                    if (navBadge) {
+                    if (navBadge && activeCount !== this._lastNavSchedCount) {
+                        this._lastNavSchedCount = activeCount;
                         navBadge.classList.toggle('hidden', activeCount === 0);
                         navBadge.textContent = activeCount;
                     }
 
+                    const shouldShowBanner = !!nearestConfirmed;
+                    if (this._lastHeaderSchedVisible !== shouldShowBanner) {
+                        this._lastHeaderSchedVisible = shouldShowBanner;
+                        headerBanner.classList.toggle('hidden', !shouldShowBanner);
+                        headerBanner.classList.toggle('flex', shouldShowBanner);
+                    }
                     if (nearestConfirmed) {
                         const remSec = Math.max(0, Math.floor((nearestConfirmed.targetTimestamp - now) / 1000));
                         const mins = Math.floor(remSec / 60);
                         const secs = remSec % 60;
-                        headerBanner.classList.remove('hidden');
-                        headerBanner.classList.add('flex');
-                        headerTimer.textContent = remSec > 0
+                        const nextText = remSec > 0
                             ? `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
                             : 'شروع!';
-                    } else {
-                        headerBanner.classList.add('hidden');
-                        headerBanner.classList.remove('flex');
+                        if (nextText !== this._lastHeaderSchedText) {
+                            this._lastHeaderSchedText = nextText;
+                            headerTimer.textContent = nextText;
+                        }
                     }
 
-                    if (this.mainView === 'schedule') {
+                    const schedEl = document.getElementById('screenSchedule');
+                    if (this.mainView === 'schedule' && schedEl && !schedEl.classList.contains('hidden')) {
                         this.updateScheduleCountdownLabels();
                     }
                 }, 1000);
@@ -2926,6 +3105,12 @@
                 });
             }
 
+            deleteScheduledMatch(matchId) {
+                this.scheduledMatches = this.scheduledMatches.filter(s => s.id !== matchId);
+                this.saveAccountToStorage();
+                this.renderScheduleView();
+            }
+
             renderScheduleView() {
                 this.populateScheduleFriendsDropdown();
                 const listEl = document.getElementById('scheduledMatchesList');
@@ -2940,6 +3125,7 @@
                 this.scheduledMatches.forEach(m => {
                     const card = document.createElement('div');
                     card.className = 'p-3.5 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border-subtle)] space-y-2';
+                    const oppLabel = m.hostId === this.myUserId ? m.opponentName : m.hostName;
 
                     const statusBadge = m.status === 'confirmed'
                         ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">تایید نهایی · شمارش معکوس</span>`
@@ -2950,26 +3136,35 @@
                     card.innerHTML = `
                         <div class="flex items-center justify-between">
                             <div>
-                                <div class="text-xs font-extrabold">${m.gameTitle}</div>
-                                <div class="text-[11px] text-[var(--text-secondary)]">حریف: <strong class="font-mono-en">${m.opponentName}</strong> · ساعت ${m.timeStr} (${m.dateStr})</div>
+                                <div class="text-xs font-extrabold">${this.escapeHtml(m.gameTitle)}</div>
+                                <div class="text-[11px] text-[var(--text-secondary)]">حریف: <strong class="font-mono-en">${this.escapeHtml(oppLabel)}</strong> · ساعت ${this.escapeHtml(m.timeStr)} (${this.escapeHtml(m.dateStr)})</div>
                             </div>
                             ${statusBadge}
                         </div>
                         <div class="flex items-center justify-between pt-1">
-                            <span data-sched-timer="${m.targetTimestamp}" class="font-mono-en text-xs font-extrabold text-emerald-600 dark:text-emerald-400">--:--</span>
+                            <span data-sched-timer="${this.escapeHtml(m.targetTimestamp)}" class="font-mono-en text-xs font-extrabold text-emerald-600 dark:text-emerald-400">--:--</span>
                             <div class="flex items-center gap-1.5">
                                 ${m.status === 'pending' && m.hostId !== this.myUserId ? `
-                                    <button onclick="app.acceptScheduledMatch('${m.id}')" class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">قبول زمان</button>
+                                    <button class="js-accept-sched px-3 py-1 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">قبول زمان</button>
                                 ` : ''}
                                 ${m.status === 'confirmed' ? `
-                                    <button onclick="app.launchScheduledMatchNow('${m.id}')" class="px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-bold flex items-center gap-1">
+                                    <button class="js-launch-sched px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-bold flex items-center gap-1">
                                         <i class="ph-bold ph-play"></i>
                                         <span>شروع مسابقه</span>
                                     </button>
                                 ` : ''}
+                                <button class="js-del-sched w-7 h-7 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-rose-500 flex items-center justify-center transition" title="حذف زمان‌بندی">
+                                    <i class="ph-bold ph-trash text-xs"></i>
+                                </button>
                             </div>
                         </div>
                     `;
+                    const accBtn = card.querySelector('.js-accept-sched');
+                    if (accBtn) accBtn.onclick = () => this.acceptScheduledMatch(m.id);
+                    const launchBtn = card.querySelector('.js-launch-sched');
+                    if (launchBtn) launchBtn.onclick = () => this.launchScheduledMatchNow(m.id);
+                    const delBtn = card.querySelector('.js-del-sched');
+                    if (delBtn) delBtn.onclick = () => this.deleteScheduledMatch(m.id);
                     listEl.appendChild(card);
                 });
                 this.updateScheduleCountdownLabels();
@@ -2992,12 +3187,15 @@
                 const secs = timeLimitMins > 0 ? timeLimitMins * 60 : null;
                 return {
                     gameType: 'chess',
+                    matchId: 'ch_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                     status: 'playing',
                     isOnline,
+                    timeLimitMins,
                     turn: 'w', // 'w' | 'b'
                     players: playersList, // [WhitePlayer, BlackPlayer]
                     board,
                     castling: { wK: true, wQ: true, bK: true, bQ: true },
+                    enPassant: null, // { r, c, capR, capC }
                     lastMove: null, // { fr, fc, tr, tc }
                     capturedByWhite: [],
                     capturedByBlack: [],
@@ -3034,7 +3232,7 @@
             }
 
             // Generate pseudo-legal moves for piece at (r,c) on a given board
-            getPseudoMovesOnBoard(board, r, c, castling = { wK: false, wQ: false, bK: false, bQ: false }) {
+            getPseudoMovesOnBoard(board, r, c, castling = { wK: false, wQ: false, bK: false, bQ: false }, enPassant = null) {
                 const piece = board[r][c];
                 if (!piece) return [];
                 const color = piece[0];
@@ -3054,8 +3252,12 @@
                         }
                     }
                     for (const dc of [-1, 1]) {
-                        if (inBounds(r + dir, c + dc) && board[r + dir][c + dc] && board[r + dir][c + dc][0] === enemy) {
-                            moves.push({ r: r + dir, c: c + dc });
+                        const nr = r + dir, nc = c + dc;
+                        if (!inBounds(nr, nc)) continue;
+                        if (board[nr][nc] && board[nr][nc][0] === enemy) {
+                            moves.push({ r: nr, c: nc });
+                        } else if (enPassant && enPassant.r === nr && enPassant.c === nc && board[enPassant.capR]?.[enPassant.capC] === enemy + 'P') {
+                            moves.push({ r: nr, c: nc, enPassant: true, capR: enPassant.capR, capC: enPassant.capC });
                         }
                     }
                 } else if (type === 'N') {
@@ -3113,68 +3315,149 @@
                 return board.map(row => [...row]);
             }
 
-            isChessKingInCheck(board, color) {
-                let kr = -1, kc = -1;
-                for (let r = 0; r < 8; r++) {
-                    for (let c = 0; c < 8; c++) {
-                        if (board[r][c] === color + 'K') {
-                            kr = r; kc = c; break;
-                        }
+            // Fast zero-allocation ray/jump attack scanner
+            isSquareAttackedBy(board, tr, tc, attackerColor) {
+                // 1. Pawn attacks
+                const pawnRow = attackerColor === 'w' ? tr + 1 : tr - 1;
+                if (pawnRow >= 0 && pawnRow < 8) {
+                    const atkPawn = attackerColor + 'P';
+                    if (tc > 0 && board[pawnRow][tc - 1] === atkPawn) return true;
+                    if (tc < 7 && board[pawnRow][tc + 1] === atkPawn) return true;
+                }
+
+                // 2. Knight attacks
+                const atkN = attackerColor + 'N';
+                const nJumps = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+                for (let i = 0; i < 8; i++) {
+                    const nr = tr + nJumps[i][0], nc = tc + nJumps[i][1];
+                    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr][nc] === atkN) return true;
+                }
+
+                // 3. King attacks
+                const atkK = attackerColor + 'K';
+                for (let dr = -1; dr <= 1; dr++) {
+                    const nr = tr + dr;
+                    if (nr < 0 || nr > 7) continue;
+                    for (let dc = -1; dc <= 1; dc++) {
+                        if (dr === 0 && dc === 0) continue;
+                        const nc = tc + dc;
+                        if (nc >= 0 && nc < 8 && board[nr][nc] === atkK) return true;
                     }
                 }
-                if (kr === -1) return true;
-                const enemy = color === 'w' ? 'b' : 'w';
-                for (let r = 0; r < 8; r++) {
-                    for (let c = 0; c < 8; c++) {
-                        if (board[r][c] && board[r][c][0] === enemy) {
-                            const moves = this.getPseudoMovesOnBoard(board, r, c);
-                            if (moves.some(m => m.r === kr && m.c === kc)) return true;
+
+                // 4. Orthogonal rays (Rook / Queen)
+                const atkR = attackerColor + 'R';
+                const atkQ = attackerColor + 'Q';
+                const oDirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+                for (let i = 0; i < 4; i++) {
+                    const dr = oDirs[i][0], dc = oDirs[i][1];
+                    let nr = tr + dr, nc = tc + dc;
+                    while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                        const p = board[nr][nc];
+                        if (p) {
+                            if (p === atkR || p === atkQ) return true;
+                            break;
                         }
+                        nr += dr;
+                        nc += dc;
+                    }
+                }
+
+                // 5. Diagonal rays (Bishop / Queen)
+                const atkB = attackerColor + 'B';
+                const dDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+                for (let i = 0; i < 4; i++) {
+                    const dr = dDirs[i][0], dc = dDirs[i][1];
+                    let nr = tr + dr, nc = tc + dc;
+                    while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                        const p = board[nr][nc];
+                        if (p) {
+                            if (p === atkB || p === atkQ) return true;
+                            break;
+                        }
+                        nr += dr;
+                        nc += dc;
                     }
                 }
                 return false;
             }
 
-            getLegalChessMovesForSquare(board, r, c, castling) {
+            isChessKingInCheck(board, color) {
+                const kingCode = color + 'K';
+                for (let r = 0; r < 8; r++) {
+                    for (let c = 0; c < 8; c++) {
+                        if (board[r][c] === kingCode) {
+                            return this.isSquareAttackedBy(board, r, c, color === 'w' ? 'b' : 'w');
+                        }
+                    }
+                }
+                return true;
+            }
+
+            isChessInsufficientMaterial(board) {
+                const minors = [];
+                for (let r = 0; r < 8; r++) {
+                    for (let c = 0; c < 8; c++) {
+                        const p = board[r][c];
+                        if (!p || p[1] === 'K') continue;
+                        if (p[1] === 'P' || p[1] === 'R' || p[1] === 'Q') return false;
+                        minors.push({ color: p[0], type: p[1], sqColor: (r + c) & 1 });
+                        if (minors.length > 2) return false;
+                    }
+                }
+                if (minors.length <= 1) return true;
+                return minors[0].type === 'B' && minors[1].type === 'B' &&
+                    minors[0].color !== minors[1].color && minors[0].sqColor === minors[1].sqColor;
+            }
+
+            getLegalChessMovesForSquare(board, r, c, castling, enPassant = null) {
                 const piece = board[r][c];
                 if (!piece) return [];
                 const color = piece[0];
-                const pseudo = this.getPseudoMovesOnBoard(board, r, c, castling);
+                const enemy = color === 'w' ? 'b' : 'w';
+                const pseudo = this.getPseudoMovesOnBoard(board, r, c, castling, enPassant);
                 const legal = [];
 
                 for (const mv of pseudo) {
                     if (mv.castle) {
                         if (this.isChessKingInCheck(board, color)) continue;
                         const passCol = mv.castle === 'K' ? 5 : 3;
-                        const midBoard = this.cloneChessBoard(board);
-                        midBoard[r][passCol] = piece;
-                        midBoard[r][c] = null;
-                        if (this.isChessKingInCheck(midBoard, color)) continue;
+                        const endCol = mv.castle === 'K' ? 6 : 2;
+                        if (this.isSquareAttackedBy(board, r, passCol, enemy) || this.isSquareAttackedBy(board, r, endCol, enemy)) continue;
                     }
-                    const nextB = this.cloneChessBoard(board);
-                    nextB[mv.r][mv.c] = piece;
-                    nextB[r][c] = null;
-                    if (mv.castle === 'K') {
-                        nextB[r][5] = color + 'R';
-                        nextB[r][7] = null;
-                    } else if (mv.castle === 'Q') {
-                        nextB[r][3] = color + 'R';
-                        nextB[r][0] = null;
-                    }
-                    if (!this.isChessKingInCheck(nextB, color)) {
-                        legal.push(mv);
-                    }
+                    // In-place make/unmake (zero allocations)
+                    const captured = board[mv.r][mv.c];
+                    const epCaptured = mv.enPassant ? board[mv.capR][mv.capC] : null;
+                    board[mv.r][mv.c] = piece;
+                    board[r][c] = null;
+                    if (mv.enPassant) board[mv.capR][mv.capC] = null;
+                    if (mv.castle === 'K') { board[r][5] = color + 'R'; board[r][7] = null; }
+                    else if (mv.castle === 'Q') { board[r][3] = color + 'R'; board[r][0] = null; }
+
+                    const ok = !this.isChessKingInCheck(board, color);
+
+                    // Unmake
+                    board[r][c] = piece;
+                    board[mv.r][mv.c] = captured;
+                    if (mv.enPassant) board[mv.capR][mv.capC] = epCaptured;
+                    if (mv.castle === 'K') { board[r][7] = color + 'R'; board[r][5] = null; }
+                    else if (mv.castle === 'Q') { board[r][0] = color + 'R'; board[r][3] = null; }
+
+                    if (ok) legal.push(mv);
                 }
                 return legal;
             }
 
-            getAllLegalMovesForColor(board, color, castling) {
+            getAllLegalMovesForColor(board, color, castling, enPassant = null) {
                 const all = [];
                 for (let r = 0; r < 8; r++) {
                     for (let c = 0; c < 8; c++) {
                         if (board[r][c] && board[r][c][0] === color) {
-                            const mvs = this.getLegalChessMovesForSquare(board, r, c, castling);
-                            mvs.forEach(m => all.push({ fr: r, fc: c, tr: m.r, tc: m.c, castle: m.castle }));
+                            const mvs = this.getLegalChessMovesForSquare(board, r, c, castling, enPassant);
+                            for (let i = 0; i < mvs.length; i++) {
+                                const m = mvs[i];
+                                all.push({ fr: r, fc: c, tr: m.r, tc: m.c, castle: m.castle, enPassant: m.enPassant, capR: m.capR, capC: m.capC });
+                            }
                         }
                     }
                 }
@@ -3183,6 +3466,7 @@
 
             onChessCellClick(r, c) {
                 if (!this.chessState || this.chessState.status !== 'playing' || !this.isMyChessTurn()) return;
+                if (this.pendingPromotionMove) return;
                 const turnColor = this.chessState.turn;
                 const clickedPiece = this.chessState.board[r][c];
 
@@ -3195,7 +3479,7 @@
                         if (isPromo) {
                             this.showPawnPromotionPrompt(this.chessSelected.r, this.chessSelected.c, r, c, turnColor);
                         } else {
-                            this.executeChessMove(this.chessSelected.r, this.chessSelected.c, r, c, move.castle, 'Q');
+                            this.executeChessMove(this.chessSelected.r, this.chessSelected.c, r, c, move.castle, 'Q', move.enPassant ? { capR: move.capR, capC: move.capC } : null);
                         }
                         return;
                     }
@@ -3204,7 +3488,7 @@
                 // Select own piece
                 if (clickedPiece && clickedPiece[0] === turnColor) {
                     this.chessSelected = { r, c };
-                    this.chessLegalMoves = this.getLegalChessMovesForSquare(this.chessState.board, r, c, this.chessState.castling);
+                    this.chessLegalMoves = this.getLegalChessMovesForSquare(this.chessState.board, r, c, this.chessState.castling, this.chessState.enPassant);
                     sfx.snap();
                     this.renderChessBoard();
                 } else {
@@ -3235,13 +3519,13 @@
                 overlay.classList.remove('hidden');
             }
 
-            executeChessMove(fr, fc, tr, tc, castle = null, promoType = 'Q') {
+            executeChessMove(fr, fc, tr, tc, castle = null, promoType = 'Q', enPassantMeta = null) {
                 const st = this.chessState;
                 const piece = st.board[fr][fc];
                 if (!piece) return;
                 const color = piece[0];
                 const enemy = color === 'w' ? 'b' : 'w';
-                const target = st.board[tr][tc];
+                const target = enPassantMeta ? st.board[enPassantMeta.capR][enPassantMeta.capC] : st.board[tr][tc];
 
                 if (target) {
                     if (color === 'w') st.capturedByWhite.push(target);
@@ -3253,6 +3537,16 @@
 
                 st.board[tr][tc] = piece;
                 st.board[fr][fc] = null;
+                if (enPassantMeta) {
+                    st.board[enPassantMeta.capR][enPassantMeta.capC] = null;
+                }
+
+                // Update en passant target for next turn
+                if (piece[1] === 'P' && Math.abs(tr - fr) === 2) {
+                    st.enPassant = { r: (fr + tr) / 2, c: fc, capR: tr, capC: tc };
+                } else {
+                    st.enPassant = null;
+                }
 
                 // Pawn Promotion
                 if (piece[1] === 'P' && (tr === 0 || tr === 7)) {
@@ -3269,25 +3563,27 @@
                     st.board[tr][0] = null;
                 }
 
-                // Update Castling Rights
+                // Update Castling Rights (on move OR rook capture on home square)
                 if (piece === 'wK') { st.castling.wK = false; st.castling.wQ = false; }
                 if (piece === 'bK') { st.castling.bK = false; st.castling.bQ = false; }
-                if (fr === 7 && fc === 0) st.castling.wQ = false;
-                if (fr === 7 && fc === 7) st.castling.wK = false;
-                if (fr === 0 && fc === 0) st.castling.bQ = false;
-                if (fr === 0 && fc === 7) st.castling.bK = false;
+                if ((fr === 7 && fc === 0) || (tr === 7 && tc === 0)) st.castling.wQ = false;
+                if ((fr === 7 && fc === 7) || (tr === 7 && tc === 7)) st.castling.wK = false;
+                if ((fr === 0 && fc === 0) || (tr === 0 && tc === 0)) st.castling.bQ = false;
+                if ((fr === 0 && fc === 7) || (tr === 0 && tc === 7)) st.castling.bK = false;
 
                 st.lastMove = { fr, fc, tr, tc };
                 const files = 'abcdefgh';
-                const moveNotation = `${piece[1] !== 'P' ? piece[1] : ''}${files[fc]}${8 - fr}→${files[tc]}${8 - tr}`;
+                const moveNotation = castle === 'K' ? 'O-O'
+                    : (castle === 'Q' ? 'O-O-O'
+                        : `${piece[1] !== 'P' ? piece[1] : ''}${files[fc]}${8 - fr}${target ? '×' : '→'}${files[tc]}${8 - tr}`);
                 st.moveHistory.push(moveNotation);
 
                 st.turn = enemy;
                 this.chessSelected = null;
                 this.chessLegalMoves = [];
 
-                // Check for Checkmate or Stalemate
-                const enemyMoves = this.getAllLegalMovesForColor(st.board, enemy, st.castling);
+                // Check for Checkmate, Stalemate, or Insufficient Material
+                const enemyMoves = this.getAllLegalMovesForColor(st.board, enemy, st.castling, st.enPassant);
                 const inCheck = this.isChessKingInCheck(st.board, enemy);
 
                 if (enemyMoves.length === 0) {
@@ -3305,6 +3601,17 @@
                         this.renderChessBoard();
                         this.showChessVictoryModal(null, st.winReason);
                     }
+                    this.broadcastLobbyOrGameState();
+                    return;
+                }
+
+                if (this.isChessInsufficientMaterial(st.board)) {
+                    st.status = 'finished';
+                    st.winnerIdx = -1;
+                    st.winReason = 'تساوی (مهره ناکافی برای مات)';
+                    clearInterval(this.chessClockInterval);
+                    this.renderChessBoard();
+                    this.showChessVictoryModal(null, st.winReason);
                     this.broadcastLobbyOrGameState();
                     return;
                 }
@@ -3333,16 +3640,36 @@
 
             evaluateChessBoard(board, botColor) {
                 const values = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+                // Simple center/development bonus table (from White's perspective, mirrored for Black)
+                const knightPst = [
+                    -50,-40,-30,-30,-30,-30,-40,-50,
+                    -40,-20,  0,  5,  5,  0,-20,-40,
+                    -30,  5, 10, 15, 15, 10,  5,-30,
+                    -30,  0, 15, 20, 20, 15,  0,-30,
+                    -30,  5, 15, 20, 20, 15,  5,-30,
+                    -30,  0, 10, 15, 15, 10,  0,-30,
+                    -40,-20,  0,  0,  0,  0,-20,-40,
+                    -50,-40,-30,-30,-30,-30,-40,-50
+                ];
                 let score = 0;
                 for (let r = 0; r < 8; r++) {
                     for (let c = 0; c < 8; c++) {
                         const p = board[r][c];
                         if (!p) continue;
-                        const val = values[p[1]] || 0;
-                        // Positional bonus for center control & advancing pawns
-                        const centerBonus = (3.5 - Math.abs(3.5 - r)) * 4 + (3.5 - Math.abs(3.5 - c)) * 4;
-                        const pawnAdvance = p[1] === 'P' ? (p[0] === 'w' ? (6 - r) * 8 : (r - 1) * 8) : 0;
-                        const total = val + centerBonus + pawnAdvance;
+                        const isWhite = p[0] === 'w';
+                        const type = p[1];
+                        let total = values[type] || 0;
+                        const pstIdx = (isWhite ? r : 7 - r) * 8 + c;
+                        if (type === 'N') {
+                            total += knightPst[pstIdx];
+                        } else if (type === 'P') {
+                            const adv = isWhite ? (6 - r) : (r - 1);
+                            const centerFile = 3.5 - Math.abs(3.5 - c);
+                            total += adv * 10 + centerFile * 4;
+                        } else if (type === 'B' || type === 'Q' || type === 'R') {
+                            total += ((3.5 - Math.abs(3.5 - r)) + (3.5 - Math.abs(3.5 - c))) * (type === 'R' ? 2 : 4);
+                            if (type === 'B' && ((isWhite && r < 7) || (!isWhite && r > 0))) total += 10;
+                        }
                         if (p[0] === botColor) score += total;
                         else score -= total;
                     }
@@ -3350,11 +3677,24 @@
                 return score;
             }
 
-            minimaxChess(board, depth, alpha, beta, isMaximizing, currentColor, botColor, castling) {
+            _scoreChessMoveOrder(board, mv) {
+                const pieceVal = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 100 };
+                let s = 0;
+                const victim = mv.enPassant ? board[mv.capR]?.[mv.capC] : board[mv.tr][mv.tc];
+                const attacker = board[mv.fr][mv.fc];
+                if (victim && attacker) {
+                    s += 100 + (pieceVal[victim[1]] || 0) * 10 - (pieceVal[attacker[1]] || 0);
+                }
+                if (attacker && attacker[1] === 'P' && (mv.tr === 0 || mv.tr === 7)) s += 90;
+                if (mv.castle) s += 25;
+                return s;
+            }
+
+            minimaxChess(board, depth, alpha, beta, isMaximizing, currentColor, botColor, castling, enPassant = null) {
                 if (depth === 0) {
                     return this.evaluateChessBoard(board, botColor);
                 }
-                const moves = this.getAllLegalMovesForColor(board, currentColor, castling);
+                const moves = this.getAllLegalMovesForColor(board, currentColor, castling, enPassant);
                 if (moves.length === 0) {
                     if (this.isChessKingInCheck(board, currentColor)) {
                         return isMaximizing ? -99999 - depth : 99999 + depth;
@@ -3362,43 +3702,65 @@
                     return 0;
                 }
 
-                // Move ordering: prioritize captures
-                moves.sort((a, b) => (board[b.tr][b.tc] ? 10 : 0) - (board[a.tr][a.tc] ? 10 : 0));
+                // MVV-LVA move ordering for much faster alpha-beta pruning
+                moves.sort((a, b) => this._scoreChessMoveOrder(board, b) - this._scoreChessMoveOrder(board, a));
 
                 const nextColor = currentColor === 'w' ? 'b' : 'w';
-                if (isMaximizing) {
-                    let maxEval = -Infinity;
-                    for (const mv of moves) {
-                        const nextB = this.cloneChessBoard(board);
-                        const p = nextB[mv.fr][mv.fc];
-                        nextB[mv.tr][mv.tc] = (p[1] === 'P' && (mv.tr === 0 || mv.tr === 7)) ? currentColor + 'Q' : p;
-                        nextB[mv.fr][mv.fc] = null;
-                        const ev = this.minimaxChess(nextB, depth - 1, alpha, beta, false, nextColor, botColor, castling);
-                        maxEval = Math.max(maxEval, ev);
-                        alpha = Math.max(alpha, ev);
-                        if (beta <= alpha) break;
+                let bestVal = isMaximizing ? -Infinity : Infinity;
+
+                for (let i = 0; i < moves.length; i++) {
+                    const mv = moves[i];
+                    const p = board[mv.fr][mv.fc];
+                    const captured = board[mv.tr][mv.tc];
+                    const epCaptured = mv.enPassant ? board[mv.capR][mv.capC] : null;
+                    const prevCastling = castling;
+                    const nextCastling = { wK: castling.wK, wQ: castling.wQ, bK: castling.bK, bQ: castling.bQ };
+
+                    // Make move in-place
+                    board[mv.tr][mv.tc] = (p[1] === 'P' && (mv.tr === 0 || mv.tr === 7)) ? currentColor + 'Q' : p;
+                    board[mv.fr][mv.fc] = null;
+                    if (mv.enPassant) board[mv.capR][mv.capC] = null;
+                    if (mv.castle === 'K') { board[mv.tr][5] = currentColor + 'R'; board[mv.tr][7] = null; }
+                    else if (mv.castle === 'Q') { board[mv.tr][3] = currentColor + 'R'; board[mv.tr][0] = null; }
+
+                    if (p === 'wK') { nextCastling.wK = false; nextCastling.wQ = false; }
+                    else if (p === 'bK') { nextCastling.bK = false; nextCastling.bQ = false; }
+                    if ((mv.fr === 7 && mv.fc === 0) || (mv.tr === 7 && mv.tc === 0)) nextCastling.wQ = false;
+                    if ((mv.fr === 7 && mv.fc === 7) || (mv.tr === 7 && mv.tc === 7)) nextCastling.wK = false;
+                    if ((mv.fr === 0 && mv.fc === 0) || (mv.tr === 0 && mv.tc === 0)) nextCastling.bQ = false;
+                    if ((mv.fr === 0 && mv.fc === 7) || (mv.tr === 0 && mv.tc === 7)) nextCastling.bK = false;
+
+                    const nextEp = (p[1] === 'P' && Math.abs(mv.tr - mv.fr) === 2)
+                        ? { r: (mv.fr + mv.tr) / 2, c: mv.fc, capR: mv.tr, capC: mv.tc }
+                        : null;
+
+                    const ev = this.minimaxChess(board, depth - 1, alpha, beta, !isMaximizing, nextColor, botColor, nextCastling, nextEp);
+
+                    // Unmake move in-place
+                    board[mv.fr][mv.fc] = p;
+                    board[mv.tr][mv.tc] = captured;
+                    if (mv.enPassant) board[mv.capR][mv.capC] = epCaptured;
+                    if (mv.castle === 'K') { board[mv.tr][7] = currentColor + 'R'; board[mv.tr][5] = null; }
+                    else if (mv.castle === 'Q') { board[mv.tr][0] = currentColor + 'R'; board[mv.tr][3] = null; }
+                    castling = prevCastling;
+
+                    if (isMaximizing) {
+                        if (ev > bestVal) bestVal = ev;
+                        if (ev > alpha) alpha = ev;
+                    } else {
+                        if (ev < bestVal) bestVal = ev;
+                        if (ev < beta) beta = ev;
                     }
-                    return maxEval;
-                } else {
-                    let minEval = Infinity;
-                    for (const mv of moves) {
-                        const nextB = this.cloneChessBoard(board);
-                        const p = nextB[mv.fr][mv.fc];
-                        nextB[mv.tr][mv.tc] = (p[1] === 'P' && (mv.tr === 0 || mv.tr === 7)) ? currentColor + 'Q' : p;
-                        nextB[mv.fr][mv.fc] = null;
-                        const ev = this.minimaxChess(nextB, depth - 1, alpha, beta, true, nextColor, botColor, castling);
-                        minEval = Math.min(minEval, ev);
-                        beta = Math.min(beta, ev);
-                        if (beta <= alpha) break;
-                    }
-                    return minEval;
+                    if (beta <= alpha) break;
                 }
+                return bestVal;
             }
 
             runChessBotTurn() {
                 if (!this.chessState || this.chessState.status !== 'playing') return;
+                const board = this.chessState.board;
                 const color = this.chessState.turn;
-                const moves = this.getAllLegalMovesForColor(this.chessState.board, color, this.chessState.castling);
+                const moves = this.getAllLegalMovesForColor(board, color, this.chessState.castling, this.chessState.enPassant);
                 if (moves.length === 0) return;
 
                 let chosen = moves[0];
@@ -3410,26 +3772,57 @@
                     } else {
                         let bestScore = -Infinity;
                         for (const mv of moves) {
-                            const nextB = this.cloneChessBoard(this.chessState.board);
-                            nextB[mv.tr][mv.tc] = nextB[mv.fr][mv.fc];
-                            nextB[mv.fr][mv.fc] = null;
-                            const sc = this.evaluateChessBoard(nextB, color);
+                            const p = board[mv.fr][mv.fc];
+                            const cap = board[mv.tr][mv.tc];
+                            const epCap = mv.enPassant ? board[mv.capR][mv.capC] : null;
+                            board[mv.tr][mv.tc] = p;
+                            board[mv.fr][mv.fc] = null;
+                            if (mv.enPassant) board[mv.capR][mv.capC] = null;
+                            const sc = this.evaluateChessBoard(board, color) + Math.random() * 4;
+                            board[mv.fr][mv.fc] = p;
+                            board[mv.tr][mv.tc] = cap;
+                            if (mv.enPassant) board[mv.capR][mv.capC] = epCap;
                             if (sc > bestScore) { bestScore = sc; chosen = mv; }
                         }
                     }
                 } else {
-                    // Medium (Depth 2) or Hard (Depth 3 with Alpha-Beta Pruning)
+                    // Medium (Depth 2) or Hard (Depth 3 with Alpha-Beta Pruning + in-place make/unmake)
                     const depth = this.botDifficulty === 'hard' ? 3 : 2;
                     let bestScore = -Infinity;
                     const enemy = color === 'w' ? 'b' : 'w';
-                    moves.sort((a, b) => (this.chessState.board[b.tr][b.tc] ? 12 : 0) - (this.chessState.board[a.tr][a.tc] ? 12 : 0));
+                    moves.sort((a, b) => this._scoreChessMoveOrder(board, b) - this._scoreChessMoveOrder(board, a));
 
                     for (const mv of moves) {
-                        const nextB = this.cloneChessBoard(this.chessState.board);
-                        const p = nextB[mv.fr][mv.fc];
-                        nextB[mv.tr][mv.tc] = (p[1] === 'P' && (mv.tr === 0 || mv.tr === 7)) ? color + 'Q' : p;
-                        nextB[mv.fr][mv.fc] = null;
-                        const sc = this.minimaxChess(nextB, depth - 1, -Infinity, Infinity, false, enemy, color, this.chessState.castling);
+                        const p = board[mv.fr][mv.fc];
+                        const cap = board[mv.tr][mv.tc];
+                        const epCap = mv.enPassant ? board[mv.capR][mv.capC] : null;
+                        const nextCastling = { ...this.chessState.castling };
+
+                        board[mv.tr][mv.tc] = (p[1] === 'P' && (mv.tr === 0 || mv.tr === 7)) ? color + 'Q' : p;
+                        board[mv.fr][mv.fc] = null;
+                        if (mv.enPassant) board[mv.capR][mv.capC] = null;
+                        if (mv.castle === 'K') { board[mv.tr][5] = color + 'R'; board[mv.tr][7] = null; }
+                        else if (mv.castle === 'Q') { board[mv.tr][3] = color + 'R'; board[mv.tr][0] = null; }
+
+                        if (p === 'wK') { nextCastling.wK = false; nextCastling.wQ = false; }
+                        else if (p === 'bK') { nextCastling.bK = false; nextCastling.bQ = false; }
+                        if ((mv.fr === 7 && mv.fc === 0) || (mv.tr === 7 && mv.tc === 0)) nextCastling.wQ = false;
+                        if ((mv.fr === 7 && mv.fc === 7) || (mv.tr === 7 && mv.tc === 7)) nextCastling.wK = false;
+                        if ((mv.fr === 0 && mv.fc === 0) || (mv.tr === 0 && mv.tc === 0)) nextCastling.bQ = false;
+                        if ((mv.fr === 0 && mv.fc === 7) || (mv.tr === 0 && mv.tc === 7)) nextCastling.bK = false;
+
+                        const nextEp = (p[1] === 'P' && Math.abs(mv.tr - mv.fr) === 2)
+                            ? { r: (mv.fr + mv.tr) / 2, c: mv.fc, capR: mv.tr, capC: mv.tc }
+                            : null;
+
+                        const sc = this.minimaxChess(board, depth - 1, -Infinity, Infinity, false, enemy, color, nextCastling, nextEp) + Math.random() * 2;
+
+                        board[mv.fr][mv.fc] = p;
+                        board[mv.tr][mv.tc] = cap;
+                        if (mv.enPassant) board[mv.capR][mv.capC] = epCap;
+                        if (mv.castle === 'K') { board[mv.tr][7] = color + 'R'; board[mv.tr][5] = null; }
+                        else if (mv.castle === 'Q') { board[mv.tr][0] = color + 'R'; board[mv.tr][3] = null; }
+
                         if (sc > bestScore) {
                             bestScore = sc;
                             chosen = mv;
@@ -3437,7 +3830,7 @@
                     }
                 }
 
-                this.executeChessMove(chosen.fr, chosen.fc, chosen.tr, chosen.tc, chosen.castle, 'Q');
+                this.executeChessMove(chosen.fr, chosen.fc, chosen.tr, chosen.tc, chosen.castle, 'Q', chosen.enPassant ? { capR: chosen.capR, capC: chosen.capC } : null);
             }
 
             startChessClockIfNeeded() {
@@ -3453,11 +3846,14 @@
                     this.updateChessClocksUI();
                     if (this.chessState.timeLeft[t] <= 0) {
                         clearInterval(this.chessClockInterval);
-                        this.chessState.status = 'finished';
-                        this.chessState.winnerIdx = t === 'w' ? 1 : 0;
-                        this.chessState.winReason = 'اتمام زمان (Time Out)!';
-                        sfx.win();
-                        this.showChessVictoryModal(this.chessState.players[this.chessState.winnerIdx], this.chessState.winReason);
+                        if (!this.isOnlineMatch || this.isHost) {
+                            this.chessState.status = 'finished';
+                            this.chessState.winnerIdx = t === 'w' ? 1 : 0;
+                            this.chessState.winReason = 'اتمام زمان (Time Out)!';
+                            sfx.win();
+                            this.showChessVictoryModal(this.chessState.players[this.chessState.winnerIdx], this.chessState.winReason);
+                            this.broadcastLobbyOrGameState();
+                        }
                     }
                 }, 1000);
             }
@@ -3475,11 +3871,49 @@
                 document.getElementById('chessBottomClock').textContent = fmt(topIsBlack ? this.chessState.timeLeft.w : this.chessState.timeLeft.b);
             }
 
+            ensureChessGridBuilt() {
+                if (this._chessStaticBuilt && this._chessCells) return;
+                const stage = document.getElementById('chessStage');
+                stage.innerHTML = '';
+                this._chessCells = [];
+                this._chessPieceSlots = [];
+                this._chessDots = [];
+                const frag = document.createDocumentFragment();
+                for (let vr = 0; vr < 8; vr++) {
+                    const rowCells = [];
+                    const rowPieceSlots = [];
+                    const rowDots = [];
+                    for (let vc = 0; vc < 8; vc++) {
+                        const cell = document.createElement('div');
+                        cell.className = 'relative flex items-center justify-center cursor-pointer select-none';
+                        const pieceSlot = document.createElement('div');
+                        pieceSlot.className = 'w-full h-full flex items-center justify-center pointer-events-none';
+                        const dot = document.createElement('div');
+                        dot.className = 'hidden pointer-events-none';
+                        cell.appendChild(pieceSlot);
+                        cell.appendChild(dot);
+                        cell.onclick = () => {
+                            const br = this.chessFlipped ? 7 - vr : vr;
+                            const bc = this.chessFlipped ? 7 - vc : vc;
+                            this.onChessCellClick(br, bc);
+                        };
+                        frag.appendChild(cell);
+                        rowCells.push(cell);
+                        rowPieceSlots.push(pieceSlot);
+                        rowDots.push(dot);
+                    }
+                    this._chessCells.push(rowCells);
+                    this._chessPieceSlots.push(rowPieceSlots);
+                    this._chessDots.push(rowDots);
+                }
+                stage.appendChild(frag);
+                this._chessStaticBuilt = true;
+            }
+
             renderChessBoard() {
                 const st = this.chessState;
                 if (!st) return;
-                const stage = document.getElementById('chessStage');
-                stage.innerHTML = '';
+                this.ensureChessGridBuilt();
 
                 const topIdx = this.chessFlipped ? 0 : 1;
                 const botIdx = this.chessFlipped ? 1 : 0;
@@ -3489,9 +3923,19 @@
 
                 const topCapArr = topIdx === 0 ? (st.capturedByWhite || []) : (st.capturedByBlack || []);
                 const botCapArr = botIdx === 0 ? (st.capturedByWhite || []) : (st.capturedByBlack || []);
+                const topCapKey = topCapArr.join(',');
+                const botCapKey = botCapArr.join(',');
+                const topCapEl = document.getElementById('chessTopCaptured');
+                const botCapEl = document.getElementById('chessBottomCaptured');
                 const renderCapIcons = (arr) => arr.map(code => `<span class="chess-captured-icon inline-block w-4 h-4">${CHESS_SVGS[code] || ''}</span>`).join('');
-                document.getElementById('chessTopCaptured').innerHTML = renderCapIcons(topCapArr);
-                document.getElementById('chessBottomCaptured').innerHTML = renderCapIcons(botCapArr);
+                if (topCapEl.dataset.capKey !== topCapKey) {
+                    topCapEl.dataset.capKey = topCapKey;
+                    topCapEl.innerHTML = renderCapIcons(topCapArr);
+                }
+                if (botCapEl.dataset.capKey !== botCapKey) {
+                    botCapEl.dataset.capKey = botCapKey;
+                    botCapEl.innerHTML = renderCapIcons(botCapArr);
+                }
                 document.getElementById('chessTopDot').className = topIdx === 1
                     ? 'w-3 h-3 rounded-full bg-zinc-900 border border-zinc-400 inline-block'
                     : 'w-3 h-3 rounded-full bg-white border border-zinc-400 inline-block';
@@ -3507,46 +3951,49 @@
 
                 this.updateChessClocksUI();
 
+                // Fast lookup set for legal move destinations
+                const legalSet = new Set();
+                for (let i = 0; i < this.chessLegalMoves.length; i++) {
+                    const m = this.chessLegalMoves[i];
+                    legalSet.add(m.r * 8 + m.c);
+                }
+
                 for (let vr = 0; vr < 8; vr++) {
                     for (let vc = 0; vc < 8; vc++) {
                         const r = this.chessFlipped ? 7 - vr : vr;
                         const c = this.chessFlipped ? 7 - vc : vc;
 
-                        const cell = document.createElement('div');
+                        const cell = this._chessCells[vr][vc];
+                        const pieceSlot = this._chessPieceSlots[vr][vc];
+                        const dot = this._chessDots[vr][vc];
+
                         const isLight = (r + c) % 2 === 0;
-                        cell.className = `relative flex items-center justify-center cursor-pointer select-none ${
-                            isLight ? 'chess-cell-light' : 'chess-cell-dark'
-                        }`;
-
-                        if (this.chessSelected && this.chessSelected.r === r && this.chessSelected.c === c) {
-                            cell.classList.add('chess-cell-selected');
-                        } else if (st.lastMove && ((st.lastMove.fr === r && st.lastMove.fc === c) || (st.lastMove.tr === r && st.lastMove.tc === c))) {
-                            cell.classList.add('chess-cell-lastmove');
-                        }
-
+                        const isSel = !!(this.chessSelected && this.chessSelected.r === r && this.chessSelected.c === c);
+                        const isLast = !!(st.lastMove && ((st.lastMove.fr === r && st.lastMove.fc === c) || (st.lastMove.tr === r && st.lastMove.tc === c)));
                         const piece = st.board[r][c];
-                        if (inCheck && piece === st.turn + 'K') {
-                            cell.classList.add('chess-cell-check');
+                        const isChk = inCheck && piece === st.turn + 'K';
+
+                        let cls = `relative flex items-center justify-center cursor-pointer select-none ${isLight ? 'chess-cell-light' : 'chess-cell-dark'}`;
+                        if (isSel) cls += ' chess-cell-selected';
+                        else if (isLast) cls += ' chess-cell-lastmove';
+                        if (isChk) cls += ' chess-cell-check';
+                        if (cell.className !== cls) cell.className = cls;
+
+                        const pKey = piece || '';
+                        if (pieceSlot.dataset.piece !== pKey) {
+                            pieceSlot.dataset.piece = pKey;
+                            pieceSlot.innerHTML = pKey && CHESS_SVGS[pKey] ? CHESS_SVGS[pKey] : '';
                         }
 
-                        if (piece && CHESS_SVGS[piece]) {
-                            cell.innerHTML = CHESS_SVGS[piece];
-                        }
-
-                        // Legal destination indicator
-                        const isLegalDest = this.chessLegalMoves.some(m => m.r === r && m.c === c);
+                        const isLegalDest = legalSet.has(r * 8 + c);
                         if (isLegalDest) {
-                            const ind = document.createElement('div');
-                            if (piece) {
-                                ind.className = 'absolute inset-1.5 rounded-full border-[3px] border-emerald-500/80 pointer-events-none';
-                            } else {
-                                ind.className = 'w-3 h-3 rounded-full bg-emerald-500/75 ring-4 ring-emerald-500/15 pointer-events-none';
-                            }
-                            cell.appendChild(ind);
+                            const dotCls = piece
+                                ? 'absolute inset-1.5 rounded-full border-[3px] border-emerald-500/80 pointer-events-none'
+                                : 'absolute w-3 h-3 rounded-full bg-emerald-500/75 ring-4 ring-emerald-500/15 pointer-events-none';
+                            if (dot.className !== dotCls) dot.className = dotCls;
+                        } else if (dot.className !== 'hidden pointer-events-none') {
+                            dot.className = 'hidden pointer-events-none';
                         }
-
-                        cell.onclick = () => this.onChessCellClick(r, c);
-                        stage.appendChild(cell);
                     }
                 }
 
@@ -3561,8 +4008,10 @@
             showChessVictoryModal(winnerPlayer, reasonText) {
                 if (winnerPlayer) {
                     const isLocalUserWin = winnerPlayer.id === this.myUserId || winnerPlayer.id === this.localPeerId;
+                    const matchKey = this.chessState?.matchId || '';
                     let medalNote = '';
-                    if (isLocalUserWin) {
+                    if (isLocalUserWin && (!matchKey || !this._awardedMatchIds.has(matchKey))) {
+                        if (matchKey) this._awardedMatchIds.add(matchKey);
                         const medal = this.awardMedalForVictory('chess', 'chess', this.isOnlineMatch || this.chessState?.isOnline);
                         medalNote = ` · ${medal.title} به پروفایل شما اضافه شد!`;
                     }
@@ -3578,6 +4027,9 @@
             bindGlobalShortcuts() {
                 window.addEventListener('keydown', (e) => {
                     if (!this.state || this.state.status !== 'playing') return;
+                    const gameScreen = document.getElementById('screenGame');
+                    if (!gameScreen || gameScreen.classList.contains('hidden')) return;
+                    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
                     if (e.key.toLowerCase() === 'r' || e.code === 'Space') {
                         e.preventDefault();
                         if (this.pendingWall) {
@@ -3648,9 +4100,8 @@
 
                     // 1. If user clicked/tapped directly inside a valid move cell (and not in Wall-Only mode)
                     if (moveTarget && this.toolMode !== 'wall') {
-                        // In 'auto' mode, check if pointer is closer to the center of the move cell or very close to a wall line
-                        const distToCellCenter = moveTarget.centerDist;
-                        if (this.toolMode === 'move' || distToCellCenter < 0.34) {
+                        // In 'auto' mode, match the exact 0.32 threshold used by ghost preview so click never disagrees with preview
+                        if (this.toolMode === 'move' || moveTarget.centerDist < 0.32) {
                             this.executeMove(moveTarget.r, moveTarget.c, moveTarget.usedJumpCharge);
                             return;
                         }
@@ -3686,9 +4137,35 @@
                     }
                 });
 
-                window.addEventListener('pointerup', () => {
-                    this.isPointerDragging = false;
-                });
+                const resetDrag = () => { this.isPointerDragging = false; };
+                window.addEventListener('pointerup', resetDrag);
+                window.addEventListener('pointercancel', resetDrag);
+            }
+
+            _getCachedValidMoves(playerIdx) {
+                const st = this.state;
+                if (!st) return [];
+                const pKey = st.players.map(p => `${p.r},${p.c},${p.eliminated ? 1 : 0},${p.jumpWallCharges}`).join('|');
+                const key = `${playerIdx}:${st.walls.length}:${st.lavaRow}:${pKey}`;
+                if (this._validMovesCacheKey !== key) {
+                    this._validMovesCacheKey = key;
+                    this._validMovesCache = this.getValidMovesForPlayer(playerIdx);
+                }
+                return this._validMovesCache;
+            }
+
+            _getMoveTargetFromGrid(gx, gy) {
+                const cellC = Math.floor(gx);
+                const cellR = Math.floor(gy);
+                const validMoves = this._getCachedValidMoves(this.state.turnIndex);
+                for (let i = 0; i < validMoves.length; i++) {
+                    const m = validMoves[i];
+                    if (m.r === cellR && m.c === cellC) {
+                        const centerDist = Math.hypot(gx - (cellC + 0.5), gy - (cellR + 0.5));
+                        return { ...m, centerDist };
+                    }
+                }
+                return null;
             }
 
             // Calculate if pointer is inside a valid move cell and how close to its center
@@ -3699,15 +4176,7 @@
 
                 const gx = ((clientX - rect.left) / rect.width) * COLS;
                 const gy = ((clientY - rect.top) / rect.height) * ROWS;
-                const cellC = Math.floor(gx);
-                const cellR = Math.floor(gy);
-
-                const validMoves = this.getValidMovesForPlayer(this.state.turnIndex);
-                const found = validMoves.find(m => m.r === cellR && m.c === cellC);
-                if (!found) return null;
-
-                const centerDist = Math.hypot(gx - (cellC + 0.5), gy - (cellR + 0.5));
-                return { ...found, centerDist };
+                return this._getMoveTargetFromGrid(gx, gy);
             }
 
             // Compute the exact 2-unit wall segment nearest to the user's pointer
@@ -3731,8 +4200,8 @@
 
                 // In 'auto' tool mode, if pointer is right in the middle of a valid move cell, hide wall ghost so move click is clean
                 if (this.toolMode === 'auto') {
-                    const moveTarget = this.getMoveTargetAtPointer(clientX, clientY);
-                    if (moveTarget && moveTarget.centerDist < 0.30) {
+                    const moveTarget = this._getMoveTargetFromGrid(gx, gy);
+                    if (moveTarget && moveTarget.centerDist < 0.32) {
                         return null;
                     }
                 }
@@ -3750,13 +4219,13 @@
                     c = Math.max(0, Math.min(COLS - 2, Math.round(gx - 1)));
 
                     // Smart Auto-Shift: if (r, c) overlaps an existing wall segment, check if shifting by 1 cell still covers cursor column and is valid!
-                    if (!this.canPlaceWall('h', r, c).ok) {
+                    if (!this.canPlaceWallCached('h', r, c).ok) {
                         const cursorCol = Math.max(0, Math.min(COLS - 1, Math.floor(gx)));
                         const altC1 = cursorCol;
                         const altC2 = cursorCol - 1;
-                        if (altC1 >= 0 && altC1 <= COLS - 2 && this.canPlaceWall('h', r, altC1).ok) {
+                        if (altC1 >= 0 && altC1 <= COLS - 2 && this.canPlaceWallCached('h', r, altC1).ok) {
                             c = altC1;
-                        } else if (altC2 >= 0 && altC2 <= COLS - 2 && this.canPlaceWall('h', r, altC2).ok) {
+                        } else if (altC2 >= 0 && altC2 <= COLS - 2 && this.canPlaceWallCached('h', r, altC2).ok) {
                             c = altC2;
                         }
                     }
@@ -3766,19 +4235,19 @@
                     r = Math.max(0, Math.min(ROWS - 2, Math.round(gy - 1)));
 
                     // Smart Auto-Shift along vertical line
-                    if (!this.canPlaceWall('v', r, c).ok) {
+                    if (!this.canPlaceWallCached('v', r, c).ok) {
                         const cursorRow = Math.max(0, Math.min(ROWS - 1, Math.floor(gy)));
                         const altR1 = cursorRow;
                         const altR2 = cursorRow - 1;
-                        if (altR1 >= 0 && altR1 <= ROWS - 2 && this.canPlaceWall('v', altR1, c).ok) {
+                        if (altR1 >= 0 && altR1 <= ROWS - 2 && this.canPlaceWallCached('v', altR1, c).ok) {
                             r = altR1;
-                        } else if (altR2 >= 0 && altR2 <= ROWS - 2 && this.canPlaceWall('v', altR2, c).ok) {
+                        } else if (altR2 >= 0 && altR2 <= ROWS - 2 && this.canPlaceWallCached('v', altR2, c).ok) {
                             r = altR2;
                         }
                     }
                 }
 
-                const check = this.canPlaceWall(type, r, c);
+                const check = this.canPlaceWallCached(type, r, c);
                 return { type, r, c, valid: check.ok, reason: check.reason };
             }
 
@@ -3818,6 +4287,10 @@
 
                 if (this.pendingWall && this.orientPref !== 'auto') {
                     this.pendingWall.type = this.orientPref;
+                    this.updateGhostWallDOM();
+                } else if (this.hoverWall && this.orientPref !== 'auto') {
+                    const check = this.canPlaceWallCached(this.orientPref, this.hoverWall.r, this.hoverWall.c);
+                    this.hoverWall = { ...this.hoverWall, type: this.orientPref, valid: check.ok, reason: check.reason };
                     this.updateGhostWallDOM();
                 }
             }
@@ -4017,10 +4490,14 @@
                 const powerups = [];
                 const portals = [];
                 if (mode === 'powerup') {
+                    portals.push({ r: 8, c: 1, targetR: 4, targetC: 7 });
+                    portals.push({ r: 4, c: 7, targetR: 8, targetC: 1 });
                     const types = ['double', 'breaker', 'jump', 'double', 'breaker', 'jump'];
                     const usedKeys = new Set();
+                    configuredPlayers.forEach(pl => usedKeys.add(`${pl.r},${pl.c}`));
+                    portals.forEach(pt => usedKeys.add(`${pt.r},${pt.c}`));
                     types.forEach(t => {
-                        for (let attempt = 0; attempt < 20; attempt++) {
+                        for (let attempt = 0; attempt < 25; attempt++) {
                             const pr = 2 + Math.floor(Math.random() * (ROWS - 4));
                             const pc = Math.floor(Math.random() * COLS);
                             const k = `${pr},${pc}`;
@@ -4031,11 +4508,10 @@
                             }
                         }
                     });
-                    portals.push({ r: 8, c: 1, targetR: 4, targetC: 7 });
-                    portals.push({ r: 4, c: 7, targetR: 8, targetC: 1 });
                 }
 
                 return {
+                    matchId: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                     status: 'playing',
                     mode,
                     wallLimit,
@@ -4112,20 +4588,43 @@
                         conn.on('close', () => {
                             this.hostConnections = this.hostConnections.filter(c => c !== conn);
                         });
+                        conn.on('error', () => {
+                            this.hostConnections = this.hostConnections.filter(c => c !== conn);
+                        });
+                    });
+                    this.peer.on('error', (err) => {
+                        if (err && err.type === 'unavailable-id') {
+                            sfx.error();
+                            this.showToast('کد اتاق تکراری بود؛ لطفاً دوباره بسازید');
+                        }
                     });
                 } catch (e) {}
             }
 
             handlePeerMessageOnHost(conn, msg) {
-                if (!msg || !msg.type) return;
-                if (msg.type === 'JOIN_REQUEST') {
-                    if (this.lobbyState.status !== 'waiting') return;
+                if (!msg || !msg.type || !this.lobbyState) return;
+                if (msg.type === 'JOIN_REQUEST' && msg.player && msg.player.id) {
+                    if (this.lobbyState.status !== 'waiting') {
+                        if (conn && conn.open) conn.send({ type: 'JOIN_ERROR', reason: 'مسابقه قبلاً شروع شده است' });
+                        return;
+                    }
                     const exists = this.lobbyState.players.find(p => p.id === msg.player.id);
-                    if (!exists && this.lobbyState.players.length < this.lobbyState.maxPlayers) {
-                        this.lobbyState.players.push(msg.player);
+                    if (!exists) {
+                        if (this.lobbyState.players.length >= this.lobbyState.maxPlayers) {
+                            if (conn && conn.open) conn.send({ type: 'JOIN_ERROR', reason: 'ظرفیت اتاق تکمیل است' });
+                            return;
+                        }
+                        this.lobbyState.players.push({
+                            id: String(msg.player.id),
+                            name: String(msg.player.name || 'GUEST').slice(0, 14),
+                            isBot: false
+                        });
                     }
                     this.broadcastLobbyOrGameState();
-                } else if (msg.type === 'SYNC_STATE') {
+                } else if (msg.type === 'SYNC_STATE' && msg.payload) {
+                    const prevSeq = this.lobbyState._seq || 0;
+                    const incomingSeq = msg.payload._seq || 0;
+                    if (incomingSeq > 0 && incomingSeq < prevSeq) return;
                     this.lobbyState = msg.payload;
                     this.handleIncomingNetworkPayload(this.lobbyState);
                     this.broadcastToPeersOnly(this.lobbyState);
@@ -4192,14 +4691,31 @@
                         conn.on('data', (msg) => {
                             if (msg && msg.type === 'STATE_UPDATE') {
                                 this.handleIncomingNetworkPayload(msg.payload);
+                            } else if (msg && msg.type === 'JOIN_ERROR') {
+                                sfx.error();
+                                this.showToast(msg.reason || 'امکان ورود به اتاق وجود ندارد');
                             }
                         });
+                        conn.on('error', () => {
+                            sfx.error();
+                            this.showToast('خطا در اتصال به میزبان اتاق');
+                        });
+                    });
+                    this.peer.on('error', (err) => {
+                        if (err && err.type === 'peer-unavailable') {
+                            sfx.error();
+                            this.showToast(`اتاق ${rawCode} پیدا نشد یا میزبان آفلاین است`);
+                        }
                     });
                 } catch (e) {}
             }
 
             handleIncomingNetworkPayload(data) {
                 if (!data) return;
+                // Ignore stale out-of-order packets (e.g. delayed Firestore snapshot after fresher PeerJS update)
+                if (this.lobbyState && data._seq && this.lobbyState._seq && data._seq < this.lobbyState._seq) {
+                    return;
+                }
                 this.lobbyState = data;
                 const myIdx = data.players.findIndex(p => p.id === this.localPeerId);
                 if (myIdx !== -1) this.mySlotIndex = myIdx;
@@ -4209,24 +4725,44 @@
                     this.renderWaitingRoom();
                 } else if (data.status === 'playing') {
                     if (data.gameType === 'chess' && data.chessState) {
+                        const enteringChess = document.getElementById('screenChess').classList.contains('hidden');
                         this.chessState = data.chessState;
-                        if (document.getElementById('screenChess').classList.contains('hidden')) {
+                        if (enteringChess) {
+                            this.chessFlipped = this.isOnlineMatch && this.mySlotIndex === 1;
                             this.showScreen('chess');
+                            this.startChessClockIfNeeded();
+                        }
+                        if (!this.isMyChessTurn()) {
+                            this.chessSelected = null;
+                            this.chessLegalMoves = [];
                         }
                         this.renderChessBoard();
                         if (this.chessState.status === 'finished') {
+                            clearInterval(this.chessClockInterval);
                             const winP = this.chessState.winnerIdx >= 0 ? this.chessState.players[this.chessState.winnerIdx] : null;
                             this.showChessVictoryModal(winP, this.chessState.winReason);
                         } else {
                             document.getElementById('modalVictory').classList.add('hidden');
+                            this.checkChessBotTurnIfNeeded();
                         }
                     } else if (data.gameState) {
+                        const enteringStenka = document.getElementById('screenGame').classList.contains('hidden');
+                        const prevTurn = this.state ? this.state.turnIndex : -1;
                         this.state = data.gameState;
-                        if (document.getElementById('screenGame').classList.contains('hidden')) {
+                        this._invalidateWallCache();
+                        if (enteringStenka) {
                             this.showScreen('game');
+                        }
+                        if (!this.isMyTurn()) {
+                            this.pendingWall = null;
+                            this.hoverWall = null;
+                        }
+                        if (enteringStenka || prevTurn !== this.state.turnIndex) {
+                            this.startBlitzTimerIfNeeded();
                         }
                         this.renderBoard();
                         if (this.state.status === 'finished' && this.state.winnerIdx !== null) {
+                            clearInterval(this.blitzInterval);
                             this.showVictoryModal(this.state.players[this.state.winnerIdx]);
                         } else {
                             document.getElementById('modalVictory').classList.add('hidden');
@@ -4244,6 +4780,7 @@
 
             async broadcastLobbyOrGameState() {
                 if (!this.isOnlineMatch || !this.lobbyState) return;
+                this.lobbyState._seq = (this.lobbyState._seq || 0) + 1;
                 if (this.state) this.lobbyState.gameState = this.state;
                 if (this.chessState) this.lobbyState.chessState = this.chessState;
 
@@ -4278,7 +4815,7 @@
                         row.innerHTML = `
                             <div class="flex items-center gap-2.5">
                                 <span class="w-3 h-3 rounded-full ${style.pawnClass} inline-block"></span>
-                                <span class="font-mono-en font-bold text-xs">${p.name}</span>
+                                <span class="font-mono-en font-bold text-xs">${this.escapeHtml(p.name)}</span>
                                 ${p.id === this.localPeerId ? '<span class="text-[10px] px-2 py-0.5 rounded-md bg-[var(--surface-card)] border border-[var(--border-subtle)] font-bold">شما</span>' : ''}
                                 ${p.isBot ? '<span class="text-[10px] px-2 py-0.5 rounded-md bg-[var(--surface-card)] text-[var(--text-secondary)] font-bold">AI</span>' : ''}
                             </div>
@@ -4321,6 +4858,7 @@
                 this.lobbyState.status = 'playing';
 
                 if (this.lobbyState.gameType === 'chess') {
+                    this.chessFlipped = false;
                     this.chessState = this.createInitialChessState(
                         this.lobbyState.players.slice(0, 2),
                         this.lobbyState.chessMins || 0,
@@ -4356,6 +4894,7 @@
                 this.mySlotIndex = 0;
 
                 if (this.activeGameType === 'chess') {
+                    this.chessFlipped = false;
                     const diffLabel = this.botDifficulty === 'hard' ? 'GM' : (this.botDifficulty === 'medium' ? 'PRO' : 'LITE');
                     const players = [
                         { id: this.myUserId, name, isBot: false },
@@ -4420,30 +4959,54 @@
                 clearInterval(this.blitzInterval);
                 clearInterval(this.chessClockInterval);
                 clearTimeout(this.botTimeout);
+                clearTimeout(this._linkAccountTimer);
                 document.getElementById('modalConfirmLeave').classList.add('hidden');
                 document.getElementById('modalVictory').classList.add('hidden');
+                document.getElementById('chessPromoOverlay').classList.add('hidden');
+                document.getElementById('wallConfirmPill').classList.add('hidden');
+                const blitzBadge = document.getElementById('blitzTimerBadge');
+                if (blitzBadge) { blitzBadge.classList.add('hidden'); blitzBadge.classList.remove('flex'); }
                 if (this.fbUnsub) { this.fbUnsub(); this.fbUnsub = null; }
                 if (this.peer) { this.peer.destroy(); this.peer = null; }
+                this.hostConnections = [];
+                this.clientConn = null;
+                this.lobbyState = null;
                 this.state = null;
                 this.chessState = null;
+                this.chessSelected = null;
+                this.chessLegalMoves = [];
+                this.pendingPromotionMove = null;
+                this.breakerModeActive = false;
                 this.pendingWall = null;
                 this.hoverWall = null;
                 this.isOnlineMatch = false;
+                this._invalidateWallCache();
                 this.showScreen('lobby');
                 this.switchMainView('lobby');
             }
 
             rematchGame() {
                 document.getElementById('modalVictory').classList.add('hidden');
+                document.getElementById('chessPromoOverlay').classList.add('hidden');
+                this.breakerModeActive = false;
+                this.pendingPromotionMove = null;
+                this.chessSelected = null;
+                this.chessLegalMoves = [];
                 this.pendingWall = null;
                 this.hoverWall = null;
+                this._invalidateWallCache();
                 if (this.chessState) {
                     const prevP = this.chessState.players.map(p => ({ id: p.id, name: p.name, isBot: p.isBot }));
-                    this.startChessMatch(prevP, this.chessTimeLimitMins, this.isOnlineMatch);
+                    const mins = (this.isOnlineMatch && this.lobbyState)
+                        ? (this.lobbyState.chessMins || 0)
+                        : (this.chessState.timeLimitMins ?? this.chessTimeLimitMins);
+                    if (this.isOnlineMatch && this.lobbyState) this.lobbyState.status = 'playing';
+                    this.startChessMatch(prevP, mins, this.isOnlineMatch);
                     if (this.isOnlineMatch) this.broadcastLobbyOrGameState();
                     return;
                 }
                 if (this.isOnlineMatch && this.lobbyState) {
+                    this.lobbyState.status = 'playing';
                     this.state = this.createInitialGameState(
                         this.lobbyState.players,
                         this.lobbyState.mode,
@@ -4484,11 +5047,23 @@
             }
 
             copyTextFallback(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).catch(() => this._legacyCopy(text));
+                    return;
+                }
+                this._legacyCopy(text);
+            }
+
+            _legacyCopy(text) {
                 const ta = document.createElement('textarea');
                 ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.opacity = '0';
                 document.body.appendChild(ta);
                 ta.select();
-                document.execCommand('copy');
+                try { document.execCommand('copy'); } catch (e) {}
                 document.body.removeChild(ta);
             }
 
@@ -4576,15 +5151,83 @@
                 return moves;
             }
 
+            // Fast flat typed-array edge-blocking mask (rebuilt O(W) only when walls change)
+            _syncEdgeMask(wallsArray) {
+                if (wallsArray === this.state?.walls) {
+                    const key = wallsArray.length > 0
+                        ? `${wallsArray.length}:${wallsArray[wallsArray.length - 1].type},${wallsArray[wallsArray.length - 1].r},${wallsArray[wallsArray.length - 1].c}`
+                        : '0';
+                    if (this._edgeMapKey === key) return;
+                    this._edgeMapKey = key;
+                } else {
+                    this._edgeMapKey = '';
+                }
+                const h = this._hBlocked;
+                const v = this._vBlocked;
+                h.fill(0);
+                v.fill(0);
+                for (let i = 0; i < wallsArray.length; i++) {
+                    const w = wallsArray[i];
+                    if (w.type === 'h') {
+                        const base = w.r * COLS + w.c;
+                        h[base] = 1;
+                        h[base + 1] = 1;
+                    } else {
+                        v[w.r * COLS + w.c] = 1;
+                        v[(w.r + 1) * COLS + w.c] = 1;
+                    }
+                }
+            }
+
+            _setWallInMask(type, r, c, val) {
+                if (type === 'h') {
+                    const base = r * COLS + c;
+                    this._hBlocked[base] = val;
+                    this._hBlocked[base + 1] = val;
+                } else {
+                    this._vBlocked[r * COLS + c] = val;
+                    this._vBlocked[(r + 1) * COLS + c] = val;
+                }
+            }
+
+            _invalidateWallCache() {
+                this._wallCacheKey = '';
+                this._wallCache.clear();
+                this._edgeMapKey = '';
+                this._validMovesCacheKey = '';
+            }
+
+            canPlaceWallCached(type, r, c) {
+                const st = this.state;
+                if (!st) return { ok: false, reason: 'بازی فعال نیست' };
+                const cacheKey = `${st.walls.length}:${st.lavaRow}:${st.players.map(p => `${p.r},${p.c}`).join('|')}`;
+                if (this._wallCacheKey !== cacheKey) {
+                    this._wallCacheKey = cacheKey;
+                    this._wallCache.clear();
+                }
+                const key = `${type},${r},${c}`;
+                if (this._wallCache.has(key)) return this._wallCache.get(key);
+                const res = this.canPlaceWall(type, r, c);
+                this._wallCache.set(key, res);
+                return res;
+            }
+
             // Stenka Wall Validation:
-            // Allows perpendicular walls to touch or cross at vertices (just like in screenshot 143513.jpg),
-            // only preventing overlapping the same unit-edge or trapping any player 100%.
+            // Allows perpendicular walls to touch or cross at vertices,
+            // preventing overlapping the same unit-edge, lockdown wastes, or trapping any player 100%.
             canPlaceWall(type, r, c) {
                 if (r < 0 || r >= ROWS - 1 || c < 0 || c >= COLS - 1) {
                     return { ok: false, reason: 'خارج از محدوده' };
                 }
 
-                for (const w of this.state.walls) {
+                const lavaRow = this.state.lavaRow ?? ROWS;
+                if (this.state.mode === 'blitz' && r >= lavaRow - 1) {
+                    return { ok: false, reason: 'این بخش از صفحه مسدود شده است' };
+                }
+
+                const walls = this.state.walls;
+                for (let i = 0; i < walls.length; i++) {
+                    const w = walls[i];
                     if (w.type === type) {
                         if (type === 'h' && w.r === r && Math.abs(w.c - c) <= 1) {
                             return { ok: false, reason: 'این خط دارای دیوار است' };
@@ -4595,40 +5238,169 @@
                     }
                 }
 
-                // Ensure every player still has at least 1 valid path to their goal
-                const testWalls = [...this.state.walls, { type, r, c }];
-                for (const pl of this.state.players) {
+                // Temporarily toggle candidate wall in flat edge mask (zero array copies!)
+                this._syncEdgeMask(walls);
+                this._setWallInMask(type, r, c, 1);
+
+                let ok = true;
+                let reason = '';
+                for (let i = 0; i < this.state.players.length; i++) {
+                    const pl = this.state.players[i];
                     if (pl.eliminated) continue;
-                    if (!this.hasPathToGoal(pl, testWalls)) {
-                        return { ok: false, reason: `مسیر ${pl.name} به خط پایان نباید کاملاً بسته شود` };
+                    if (!this._hasPathToGoalMask(pl.r, pl.c, pl.goalType, lavaRow)) {
+                        ok = false;
+                        reason = `مسیر ${pl.name} به خط پایان نباید کاملاً بسته شود`;
+                        break;
                     }
                 }
 
-                return { ok: true };
+                // Restore edge mask
+                this._setWallInMask(type, r, c, 0);
+
+                return ok ? { ok: true } : { ok: false, reason };
             }
 
-            hasPathToGoal(player, wallsArray) {
-                const visited = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
-                const queue = [[player.r, player.c]];
-                visited[player.r][player.c] = true;
-                const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+            _nextBfsStamp() {
+                this._bfsStamp++;
+                if (this._bfsStamp >= 0xFFFFFFF0) {
+                    this._bfsVisited.fill(0);
+                    this._bfsStamp = 1;
+                }
+                return this._bfsStamp;
+            }
 
-                while (queue.length > 0) {
-                    const [cr, cc] = queue.shift();
-                    if (this.isGoalReached(player.goalType, cr, cc)) return true;
+            _hasPathToGoalMask(startR, startC, goalType, maxRows = ROWS) {
+                if (startR < 0 || startR >= maxRows) return false;
+                if (this.isGoalReached(goalType, startR, startC)) return true;
 
-                    for (const [dr, dc] of dirs) {
-                        const nr = cr + dr;
-                        const nc = cc + dc;
-                        if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && !visited[nr][nc]) {
-                            if (!this.isEdgeBlocked(cr, cc, nr, nc, wallsArray)) {
-                                visited[nr][nc] = true;
-                                queue.push([nr, nc]);
-                            }
+                const stamp = this._nextBfsStamp();
+                const visited = this._bfsVisited;
+                const queue = this._bfsQueue;
+                const h = this._hBlocked;
+                const v = this._vBlocked;
+
+                let head = 0, tail = 0;
+                const startIdx = startR * COLS + startC;
+                visited[startIdx] = stamp;
+                queue[tail++] = startIdx;
+
+                while (head < tail) {
+                    const idx = queue[head++];
+                    const cr = (idx / COLS) | 0;
+                    const cc = idx - cr * COLS;
+
+                    // Up
+                    if (cr > 0 && !h[idx - COLS]) {
+                        const ni = idx - COLS;
+                        if (visited[ni] !== stamp) {
+                            if (goalType === 'row0' && cr === 1) return true;
+                            if (this.isGoalReached(goalType, cr - 1, cc)) return true;
+                            visited[ni] = stamp;
+                            queue[tail++] = ni;
+                        }
+                    }
+                    // Down
+                    if (cr + 1 < maxRows && !h[idx]) {
+                        const ni = idx + COLS;
+                        if (visited[ni] !== stamp) {
+                            if (this.isGoalReached(goalType, cr + 1, cc)) return true;
+                            visited[ni] = stamp;
+                            queue[tail++] = ni;
+                        }
+                    }
+                    // Left
+                    if (cc > 0 && !v[idx - 1]) {
+                        const ni = idx - 1;
+                        if (visited[ni] !== stamp) {
+                            if (this.isGoalReached(goalType, cr, cc - 1)) return true;
+                            visited[ni] = stamp;
+                            queue[tail++] = ni;
+                        }
+                    }
+                    // Right
+                    if (cc + 1 < COLS && !v[idx]) {
+                        const ni = idx + 1;
+                        if (visited[ni] !== stamp) {
+                            if (this.isGoalReached(goalType, cr, cc + 1)) return true;
+                            visited[ni] = stamp;
+                            queue[tail++] = ni;
                         }
                     }
                 }
                 return false;
+            }
+
+            _getShortestDistanceMask(startR, startC, goalType, maxRows = ROWS) {
+                if (startR < 0 || startR >= maxRows) return 999;
+                if (this.isGoalReached(goalType, startR, startC)) return 0;
+
+                const stamp = this._nextBfsStamp();
+                const visited = this._bfsVisited;
+                const queue = this._bfsQueue;
+                const dist = this._bfsDist;
+                const h = this._hBlocked;
+                const v = this._vBlocked;
+
+                let head = 0, tail = 0;
+                const startIdx = startR * COLS + startC;
+                visited[startIdx] = stamp;
+                dist[startIdx] = 0;
+                queue[tail++] = startIdx;
+
+                while (head < tail) {
+                    const idx = queue[head++];
+                    const cr = (idx / COLS) | 0;
+                    const cc = idx - cr * COLS;
+                    const nextD = dist[idx] + 1;
+
+                    // Up
+                    if (cr > 0 && !h[idx - COLS]) {
+                        const ni = idx - COLS;
+                        if (visited[ni] !== stamp) {
+                            if (this.isGoalReached(goalType, cr - 1, cc)) return nextD;
+                            visited[ni] = stamp;
+                            dist[ni] = nextD;
+                            queue[tail++] = ni;
+                        }
+                    }
+                    // Down
+                    if (cr + 1 < maxRows && !h[idx]) {
+                        const ni = idx + COLS;
+                        if (visited[ni] !== stamp) {
+                            if (this.isGoalReached(goalType, cr + 1, cc)) return nextD;
+                            visited[ni] = stamp;
+                            dist[ni] = nextD;
+                            queue[tail++] = ni;
+                        }
+                    }
+                    // Left
+                    if (cc > 0 && !v[idx - 1]) {
+                        const ni = idx - 1;
+                        if (visited[ni] !== stamp) {
+                            if (this.isGoalReached(goalType, cr, cc - 1)) return nextD;
+                            visited[ni] = stamp;
+                            dist[ni] = nextD;
+                            queue[tail++] = ni;
+                        }
+                    }
+                    // Right
+                    if (cc + 1 < COLS && !v[idx]) {
+                        const ni = idx + 1;
+                        if (visited[ni] !== stamp) {
+                            if (this.isGoalReached(goalType, cr, cc + 1)) return nextD;
+                            visited[ni] = stamp;
+                            dist[ni] = nextD;
+                            queue[tail++] = ni;
+                        }
+                    }
+                }
+                return 999;
+            }
+
+            hasPathToGoal(player, wallsArray) {
+                this._syncEdgeMask(wallsArray);
+                const maxRows = this.state?.lavaRow ?? ROWS;
+                return this._hasPathToGoalMask(player.r, player.c, player.goalType, maxRows);
             }
 
             isGoalReached(goalType, r, c) {
@@ -4640,26 +5412,9 @@
             }
 
             getShortestDistance(r, c, goalType, wallsArray = this.state.walls) {
-                const visited = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
-                const queue = [[r, c, 0]];
-                visited[r][c] = true;
-                const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
-
-                while (queue.length > 0) {
-                    const [cr, cc, dist] = queue.shift();
-                    if (this.isGoalReached(goalType, cr, cc)) return dist;
-                    for (const [dr, dc] of dirs) {
-                        const nr = cr + dr;
-                        const nc = cc + dc;
-                        if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && !visited[nr][nc]) {
-                            if (!this.isEdgeBlocked(cr, cc, nr, nc, wallsArray)) {
-                                visited[nr][nc] = true;
-                                queue.push([nr, nc, dist + 1]);
-                            }
-                        }
-                    }
-                }
-                return 999;
+                this._syncEdgeMask(wallsArray);
+                const maxRows = this.state?.lavaRow ?? ROWS;
+                return this._getShortestDistanceMask(r, c, goalType, maxRows);
             }
 
             // =========================================================================
@@ -4677,14 +5432,19 @@
                 this.pendingWall = null;
                 this.hoverWall = null;
 
-                // Portals
+                // Portals (avoid stacking onto another living player)
                 if (this.state.portals && this.state.portals.length > 0) {
                     const portal = this.state.portals.find(pt => pt.r === p.r && pt.c === p.c);
                     if (portal) {
-                        p.r = portal.targetR;
-                        p.c = portal.targetC;
-                        sfx.powerup();
-                        this.showToast('انتقال از دروازه تله‌پورت');
+                        const destOccupied = this.state.players.some(
+                            (other, idx) => idx !== this.state.turnIndex && !other.eliminated && other.r === portal.targetR && other.c === portal.targetC
+                        );
+                        if (!destOccupied) {
+                            p.r = portal.targetR;
+                            p.c = portal.targetC;
+                            sfx.powerup();
+                            this.showToast('انتقال از دروازه تله‌پورت');
+                        }
                     }
                 }
 
@@ -4742,6 +5502,7 @@
                     c,
                     ownerIdx: this.state.turnIndex
                 });
+                this._invalidateWallCache();
                 if (p.wallsLeft < 90) p.wallsLeft--;
 
                 sfx.wall();
@@ -4755,6 +5516,7 @@
                 const p = this.state.players[this.state.turnIndex];
                 if (p.breakers <= 0 || wallIndex < 0 || wallIndex >= this.state.walls.length) return;
                 this.state.walls.splice(wallIndex, 1);
+                this._invalidateWallCache();
                 p.breakers--;
                 this.breakerModeActive = false;
                 sfx.powerup();
@@ -4780,10 +5542,22 @@
                     this.state.turnNumber++;
                     if (this.state.mode === 'blitz' && this.state.turnNumber % 3 === 0 && this.state.lavaRow > 3) {
                         this.state.lavaRow--;
+                        this._invalidateWallCache();
                         this.showToast('ردیف پایین مسدود شد');
-                        this.state.players.forEach(pl => {
+                        this.state.players.forEach((pl, pIdx) => {
                             if (pl.r >= this.state.lavaRow && pl.r > 0) {
-                                pl.r = this.state.lavaRow - 1;
+                                const targetR = this.state.lavaRow - 1;
+                                const isTaken = (rr, cc) => this.state.players.some(
+                                    (o, oi) => oi !== pIdx && !o.eliminated && o.r === rr && o.c === cc
+                                );
+                                pl.r = targetR;
+                                if (isTaken(pl.r, pl.c)) {
+                                    // Pick nearest free column on targetR so pawns never overlap
+                                    for (let d = 1; d < COLS; d++) {
+                                        if (pl.c - d >= 0 && !isTaken(targetR, pl.c - d)) { pl.c -= d; break; }
+                                        if (pl.c + d < COLS && !isTaken(targetR, pl.c + d)) { pl.c += d; break; }
+                                    }
+                                }
                             }
                         });
                     }
@@ -4875,12 +5649,15 @@
                         }
                     }
 
+                    const lavaRow = this.state.lavaRow ?? ROWS;
+                    this._syncEdgeMask(this.state.walls);
                     for (const cand of candidateCoords) {
                         const valid = this.canPlaceWall(cand.type, cand.r, cand.c);
                         if (valid.ok) {
-                            const testWalls = [...this.state.walls, cand];
-                            const newOppDist = this.getShortestDistance(leadingOpponent.r, leadingOpponent.c, leadingOpponent.goalType, testWalls);
-                            const newMyDist = this.getShortestDistance(bot.r, bot.c, bot.goalType, testWalls);
+                            this._setWallInMask(cand.type, cand.r, cand.c, 1);
+                            const newOppDist = this._getShortestDistanceMask(leadingOpponent.r, leadingOpponent.c, leadingOpponent.goalType, lavaRow);
+                            const newMyDist = this._getShortestDistanceMask(bot.r, bot.c, bot.goalType, lavaRow);
+                            this._setWallInMask(cand.type, cand.r, cand.c, 0);
                             const gain = (newOppDist - minOppDist) - (newMyDist - myDist);
                             if (gain > bestScoreGain) {
                                 bestScoreGain = gain;
@@ -4936,8 +5713,10 @@
             showVictoryModal(winnerPlayer) {
                 const style = PLAYER_STYLES[winnerPlayer.idx];
                 const isLocalWin = winnerPlayer.id === this.myUserId || winnerPlayer.id === this.localPeerId;
+                const matchKey = this.state?.matchId || '';
                 let medalSub = '';
-                if (isLocalWin) {
+                if (isLocalWin && (!matchKey || !this._awardedMatchIds.has(matchKey))) {
+                    if (matchKey) this._awardedMatchIds.add(matchKey);
                     const medal = this.awardMedalForVictory('stenka', this.state.mode, this.isOnlineMatch || this.state.isFriendOnlineMatch);
                     medalSub = ` · ${medal.title} به پروفایل شما اضافه شد!`;
                 }
@@ -4947,12 +5726,96 @@
             }
 
             // =========================================================================
-            // RENDERING ENGINE (CLEAN ARCHITECTURAL GRID + FAST GHOST LAYER)
+            // RENDERING ENGINE (STATIC GRID CACHE + PERSISTENT PAWNS + FAST GHOST)
             // =========================================================================
+            ensureBoardStaticBuilt() {
+                const stage = document.getElementById('boardStage');
+                if (this._boardStaticBuilt && stage.querySelector('#boardGridLayer')) return;
+
+                stage.innerHTML = '';
+                this._boardCells = [];
+                this._boardMoveDots = [];
+                this._boardPawnEls = new Map();
+
+                const gridLayer = document.createElement('div');
+                gridLayer.id = 'boardGridLayer';
+                gridLayer.className = 'absolute inset-0 pointer-events-none';
+                const gridFrag = document.createDocumentFragment();
+                for (let r = 0; r < ROWS; r++) {
+                    const rowCells = [];
+                    const rowDots = [];
+                    for (let c = 0; c < COLS; c++) {
+                        const cell = document.createElement('div');
+                        cell.style.position = 'absolute';
+                        cell.style.left = `${(c / COLS) * 100}%`;
+                        cell.style.top = `${(r / ROWS) * 100}%`;
+                        cell.style.width = `${100 / COLS}%`;
+                        cell.style.height = `${100 / ROWS}%`;
+                        cell.style.borderRight = c < COLS - 1 ? '1px solid var(--grid-line)' : 'none';
+                        cell.style.borderBottom = r < ROWS - 1 ? '1px solid var(--grid-line)' : 'none';
+
+                        const dotWrap = document.createElement('div');
+                        dotWrap.className = 'hidden w-full h-full items-center justify-center transition-colors group-hover:bg-emerald-500/10';
+                        dotWrap.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70 ring-4 ring-emerald-500/15 group-hover:scale-125 transition-transform"></span>`;
+                        cell.appendChild(dotWrap);
+
+                        gridFrag.appendChild(cell);
+                        rowCells.push(cell);
+                        rowDots.push(dotWrap);
+                    }
+                    this._boardCells.push(rowCells);
+                    this._boardMoveDots.push(rowDots);
+                }
+                gridLayer.appendChild(gridFrag);
+
+                const vtxLayer = document.createElement('div');
+                vtxLayer.id = 'boardVertexLayer';
+                vtxLayer.className = 'absolute inset-0 pointer-events-none';
+                const vtxFrag = document.createDocumentFragment();
+                for (let r = 1; r < ROWS; r++) {
+                    for (let c = 1; c < COLS; c++) {
+                        const vtx = document.createElement('div');
+                        vtx.className = 'vertex-dot';
+                        vtx.style.left = `${(c / COLS) * 100}%`;
+                        vtx.style.top = `${(r / ROWS) * 100}%`;
+                        vtxFrag.appendChild(vtx);
+                    }
+                }
+                vtxLayer.appendChild(vtxFrag);
+
+                const itemsLayer = document.createElement('div');
+                itemsLayer.id = 'boardItemsLayer';
+                itemsLayer.className = 'absolute inset-0 pointer-events-none z-10';
+
+                const wallsLayer = document.createElement('div');
+                wallsLayer.id = 'boardWallsLayer';
+                wallsLayer.className = 'absolute inset-0 pointer-events-none z-[25]';
+
+                const ghostLayer = document.createElement('div');
+                ghostLayer.id = 'ghostWallLayer';
+                ghostLayer.className = 'absolute inset-0 pointer-events-none z-[35]';
+                const ghostEl = document.createElement('div');
+                ghostEl.className = 'hidden';
+                ghostLayer.appendChild(ghostEl);
+                this._ghostEl = ghostEl;
+
+                const pawnsLayer = document.createElement('div');
+                pawnsLayer.id = 'boardPawnsLayer';
+                pawnsLayer.className = 'absolute inset-0 pointer-events-none z-30';
+
+                stage.appendChild(gridLayer);
+                stage.appendChild(vtxLayer);
+                stage.appendChild(itemsLayer);
+                stage.appendChild(wallsLayer);
+                stage.appendChild(pawnsLayer);
+                stage.appendChild(ghostLayer);
+
+                this._boardStaticBuilt = true;
+            }
+
             renderBoard() {
                 if (!this.state) return;
-                const stage = document.getElementById('boardStage');
-                stage.innerHTML = '';
+                this.ensureBoardStaticBuilt();
 
                 const currentP = this.state.players[this.state.turnIndex];
                 const currentStyle = PLAYER_STYLES[this.state.turnIndex];
@@ -4981,187 +5844,191 @@
                 this.updateConfirmPillUI();
 
                 const validMoves = (myTurn && !this.breakerModeActive && this.toolMode !== 'wall')
-                    ? this.getValidMovesForPlayer(this.state.turnIndex)
+                    ? this._getCachedValidMoves(this.state.turnIndex)
                     : [];
+                const moveSet = new Set();
+                for (let i = 0; i < validMoves.length; i++) {
+                    moveSet.add(validMoves[i].r * COLS + validMoves[i].c);
+                }
 
-                // 1. GRID CELLS (9 x 12)
+                // 1. UPDATE STATIC GRID CELLS (lockdown & move dots only)
                 for (let r = 0; r < ROWS; r++) {
+                    const isLockdown = r >= this.state.lavaRow;
                     for (let c = 0; c < COLS; c++) {
-                        const cell = document.createElement('div');
-                        const isLockdown = r >= this.state.lavaRow;
-                        cell.style.position = 'absolute';
-                        cell.style.left = `${(c / COLS) * 100}%`;
-                        cell.style.top = `${(r / ROWS) * 100}%`;
-                        cell.style.width = `${100 / COLS}%`;
-                        cell.style.height = `${100 / ROWS}%`;
-                        cell.style.borderRight = c < COLS - 1 ? '1px solid var(--grid-line)' : 'none';
-                        cell.style.borderBottom = r < ROWS - 1 ? '1px solid var(--grid-line)' : 'none';
-                        if (isLockdown) cell.classList.add('lockdown-cell');
+                        const cell = this._boardCells[r][c];
+                        const dotWrap = this._boardMoveDots[r][c];
+                        cell.classList.toggle('lockdown-cell', isLockdown);
 
-                        // Clean Minimal Move Target Indicator
-                        const moveInfo = validMoves.find(m => m.r === r && m.c === c);
-                        if (moveInfo) {
-                            cell.classList.add('cursor-pointer', 'group');
-                            const dotWrap = document.createElement('div');
-                            dotWrap.className = 'w-full h-full flex items-center justify-center transition-colors group-hover:bg-emerald-500/10';
-                            dotWrap.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70 ring-4 ring-emerald-500/15 group-hover:scale-125 transition-transform"></span>`;
-                            cell.appendChild(dotWrap);
-                        }
-
-                        stage.appendChild(cell);
+                        const isMove = moveSet.has(r * COLS + c);
+                        cell.classList.toggle('cursor-pointer', isMove);
+                        cell.classList.toggle('group', isMove);
+                        dotWrap.classList.toggle('hidden', !isMove);
+                        dotWrap.classList.toggle('flex', isMove);
                     }
                 }
 
-                // 2. GRID INTERSECTION MICRO-DOTS (Vertices for Visual Wall Alignment)
-                for (let r = 1; r < ROWS; r++) {
-                    for (let c = 1; c < COLS; c++) {
-                        const vtx = document.createElement('div');
-                        vtx.className = 'vertex-dot';
-                        vtx.style.left = `${(c / COLS) * 100}%`;
-                        vtx.style.top = `${(r / ROWS) * 100}%`;
-                        stage.appendChild(vtx);
-                    }
-                }
-
-                // 3. MINIMAL GEOMETRIC TACTICAL NODES & PORTALS (If in Tactical Mode)
-                if (this.state.portals) {
-                    this.state.portals.forEach(pt => {
+                // 2. TACTICAL NODES & PORTALS (rebuild only if changed)
+                const itemsLayer = document.getElementById('boardItemsLayer');
+                const portals = this.state.portals || [];
+                const powerups = this.state.powerups || [];
+                const itemsKey = `${portals.length}:${powerups.map(p => `${p.r},${p.c},${p.type}`).join('|')}`;
+                if (itemsLayer.dataset.key !== itemsKey) {
+                    itemsLayer.dataset.key = itemsKey;
+                    itemsLayer.innerHTML = '';
+                    const frag = document.createDocumentFragment();
+                    portals.forEach(pt => {
                         const pEl = document.createElement('div');
                         pEl.style.position = 'absolute';
                         pEl.style.left = `${(pt.c / COLS) * 100}%`;
                         pEl.style.top = `${(pt.r / ROWS) * 100}%`;
                         pEl.style.width = `${100 / COLS}%`;
                         pEl.style.height = `${100 / ROWS}%`;
-                        pEl.className = 'flex items-center justify-center pointer-events-none z-10 text-indigo-500';
+                        pEl.className = 'flex items-center justify-center pointer-events-none text-indigo-500';
                         pEl.innerHTML = `<i class="ph-bold ph-spiral text-base animate-spin" style="animation-duration:5s"></i>`;
-                        stage.appendChild(pEl);
+                        frag.appendChild(pEl);
                     });
-                }
-
-                if (this.state.powerups) {
-                    this.state.powerups.forEach(pu => {
+                    powerups.forEach(pu => {
                         const puEl = document.createElement('div');
                         puEl.style.position = 'absolute';
                         puEl.style.left = `${(pu.c / COLS) * 100}%`;
                         puEl.style.top = `${(pu.r / ROWS) * 100}%`;
                         puEl.style.width = `${100 / COLS}%`;
                         puEl.style.height = `${100 / ROWS}%`;
-                        puEl.className = 'flex items-center justify-center pointer-events-none z-10';
+                        puEl.className = 'flex items-center justify-center pointer-events-none';
                         const iconClass = pu.type === 'double'
                             ? 'ph-bold ph-lightning text-amber-500'
                             : (pu.type === 'breaker' ? 'ph-bold ph-hammer text-rose-500' : 'ph-bold ph-arrow-fat-lines-up text-emerald-500');
-                        puEl.innerHTML = `<span class="w-5 h-5 rounded-lg bg-[var(--surface-card)] border border-[var(--border-subtle)] shadow-xs flex items-center justify-center"><i class="${iconClass} text-xs"></i></span>`;
-                        stage.appendChild(puEl);
+                        puEl.innerHTML = `<span class="w-5 h-5 rounded-lg bg-[var(--surface-card)] border border-[var(--border-subtle)] shadow-sm flex items-center justify-center"><i class="${iconClass} text-xs"></i></span>`;
+                        frag.appendChild(puEl);
                     });
+                    itemsLayer.appendChild(frag);
                 }
 
-                // 4. PLACED WALLS
-                this.state.walls.forEach((w, wIdx) => {
-                    const el = this.createWallElement(w.type, w.r, w.c, PLAYER_STYLES[w.ownerIdx].wallClass);
-                    if (this.breakerModeActive && myTurn) {
-                        el.classList.add('cursor-pointer', 'ring-2', 'ring-amber-400', 'animate-pulse');
-                        el.style.pointerEvents = 'auto';
-                        el.onclick = (e) => {
-                            e.stopPropagation();
-                            this.executeBreakWall(wIdx);
-                        };
-                    }
-                    stage.appendChild(el);
-                });
+                // 3. PLACED WALLS (rebuild only if walls or breaker mode changed)
+                const wallsLayer = document.getElementById('boardWallsLayer');
+                const breakActive = this.breakerModeActive && myTurn;
+                const wallsKey = `${breakActive ? 1 : 0}:${this.state.walls.map(w => `${w.type}${w.r},${w.c},${w.ownerIdx}`).join('|')}`;
+                if (wallsLayer.dataset.key !== wallsKey) {
+                    wallsLayer.dataset.key = wallsKey;
+                    wallsLayer.innerHTML = '';
+                    const wFrag = document.createDocumentFragment();
+                    this.state.walls.forEach((w, wIdx) => {
+                        const el = this.createWallElement(w.type, w.r, w.c, PLAYER_STYLES[w.ownerIdx].wallClass);
+                        if (breakActive) {
+                            el.classList.add('cursor-pointer', 'ring-2', 'ring-amber-400', 'animate-pulse');
+                            el.style.pointerEvents = 'auto';
+                            el.onclick = (e) => {
+                                e.stopPropagation();
+                                this.executeBreakWall(wIdx);
+                            };
+                        }
+                        wFrag.appendChild(el);
+                    });
+                    wallsLayer.appendChild(wFrag);
+                }
 
-                // 5. DEDICATED GHOST WALL CONTAINER (Updated at 60fps on pointermove)
-                const ghostContainer = document.createElement('div');
-                ghostContainer.id = 'ghostWallLayer';
-                ghostContainer.className = 'absolute inset-0 pointer-events-none z-35';
-                stage.appendChild(ghostContainer);
+                // 4. UPDATE GHOST WALL
                 this.updateGhostWallDOM();
 
-                // 6. PLAYER PAWNS
+                // 5. PERSISTENT PLAYER PAWNS (enables smooth CSS gliding transitions!)
+                const pawnsLayer = document.getElementById('boardPawnsLayer');
+                const activeIds = new Set();
                 this.state.players.forEach((p, idx) => {
                     if (p.eliminated) return;
+                    activeIds.add(idx);
                     const pStyle = PLAYER_STYLES[idx];
-                    const wrap = document.createElement('div');
-                    wrap.style.position = 'absolute';
-                    wrap.style.left = `${(p.c / COLS) * 100}%`;
-                    wrap.style.top = `${(p.r / ROWS) * 100}%`;
-                    wrap.style.width = `${100 / COLS}%`;
-                    wrap.style.height = `${100 / ROWS}%`;
-                    wrap.className = 'flex items-center justify-center pointer-events-none z-30 transition-all duration-200';
+                    let entry = this._boardPawnEls.get(idx);
+                    if (!entry) {
+                        const wrap = document.createElement('div');
+                        wrap.style.position = 'absolute';
+                        wrap.style.width = `${100 / COLS}%`;
+                        wrap.style.height = `${100 / ROWS}%`;
+                        wrap.className = 'flex items-center justify-center pointer-events-none transition-all duration-200 ease-out';
 
-                    const sphere = document.createElement('div');
-                    sphere.className = `w-[68%] aspect-square pawn-token ${pStyle.pawnClass} flex items-center justify-center`;
+                        const sphere = document.createElement('div');
+                        sphere.className = `w-[68%] aspect-square pawn-token ${pStyle.pawnClass} flex items-center justify-center`;
 
-                    if (idx === this.state.turnIndex && this.state.status === 'playing') {
                         const halo = document.createElement('div');
-                        halo.className = 'pawn-halo';
+                        halo.className = 'pawn-halo hidden';
                         halo.style.color = pStyle.hex;
                         sphere.appendChild(halo);
-                    }
 
-                    if (p.jumpWallCharges > 0) {
-                        const badge = document.createElement('span');
-                        badge.className = 'w-2 h-2 rounded-full bg-white shadow-xs';
-                        sphere.appendChild(badge);
-                    }
+                        const jumpBadge = document.createElement('span');
+                        jumpBadge.className = 'hidden w-2 h-2 rounded-full bg-white shadow-sm';
+                        sphere.appendChild(jumpBadge);
 
-                    wrap.appendChild(sphere);
-                    stage.appendChild(wrap);
+                        wrap.appendChild(sphere);
+                        pawnsLayer.appendChild(wrap);
+                        entry = { wrap, halo, jumpBadge };
+                        this._boardPawnEls.set(idx, entry);
+                    }
+                    entry.wrap.style.left = `${(p.c / COLS) * 100}%`;
+                    entry.wrap.style.top = `${(p.r / ROWS) * 100}%`;
+                    entry.halo.classList.toggle('hidden', !(idx === this.state.turnIndex && this.state.status === 'playing'));
+                    entry.jumpBadge.classList.toggle('hidden', !(p.jumpWallCharges > 0));
                 });
+                // Remove stale pawn elements if player count decreased on a new match
+                for (const [k, entry] of this._boardPawnEls.entries()) {
+                    if (!activeIds.has(k)) {
+                        entry.wrap.remove();
+                        this._boardPawnEls.delete(k);
+                    }
+                }
 
-                // 7. MINIMAL FOOTER PLAYER STRIP (▲ USER4376 · STENKA72)
+                // 6. MINIMAL FOOTER PLAYER STRIP (▲ USER4376 · STENKA72) — XSS-safe
                 const strip = document.getElementById('playersHudStrip');
                 strip.innerHTML = '';
+                const sFrag = document.createDocumentFragment();
                 this.state.players.forEach((p, idx) => {
                     if (idx > 0) {
                         const sep = document.createElement('span');
                         sep.className = 'text-[var(--text-muted)] px-0.5';
                         sep.textContent = '·';
-                        strip.appendChild(sep);
+                        sFrag.appendChild(sep);
                     }
                     const isTurn = idx === this.state.turnIndex;
                     const item = document.createElement('div');
                     item.className = `flex items-center gap-1.5 transition ${
                         isTurn ? 'text-[var(--text-primary)] font-extrabold' : 'text-[var(--text-secondary)] opacity-65'
                     }`;
-                    const wallTag = p.wallsLeft < 90 ? `<span class="text-[10px] text-[var(--text-muted)]">[${p.wallsLeft}]</span>` : '';
+                    const wallTag = p.wallsLeft < 90 ? `<span class="text-[10px] text-[var(--text-muted)]">[${this.escapeHtml(p.wallsLeft)}]</span>` : '';
                     item.innerHTML = `
                         ${isTurn ? '<span class="text-[9px]">▲</span>' : ''}
                         <span class="w-2 h-2 rounded-full ${PLAYER_STYLES[idx].pawnClass} inline-block"></span>
-                        <span>${p.name}</span>
+                        <span>${this.escapeHtml(p.name)}</span>
                         ${wallTag}
                     `;
-                    strip.appendChild(item);
+                    sFrag.appendChild(item);
                 });
+                strip.appendChild(sFrag);
             }
 
-            // Fast DOM update for Ghost Wall Preview without re-rendering the entire board
+            // Ultra-fast single-node update for Ghost Wall Preview (zero allocations on pointermove)
             updateGhostWallDOM() {
-                const layer = document.getElementById('ghostWallLayer');
-                if (!layer || !this.state) return;
-                layer.innerHTML = '';
+                const el = this._ghostEl;
+                if (!el || !this.state) return;
 
                 const activeTarget = this.pendingWall
-                    ? { ...this.pendingWall, valid: this.canPlaceWall(this.pendingWall.type, this.pendingWall.r, this.pendingWall.c).ok }
+                    ? { ...this.pendingWall, valid: this.canPlaceWallCached(this.pendingWall.type, this.pendingWall.r, this.pendingWall.c).ok }
                     : this.hoverWall;
 
-                if (!activeTarget || !this.isMyTurn()) return;
-
-                const currentStyle = PLAYER_STYLES[this.state.turnIndex];
-                const el = document.createElement('div');
-
-                if (activeTarget.valid) {
-                    el.className = `wall-ghost-valid ${currentStyle.wallClass} opacity-75`;
-                } else {
-                    el.className = 'wall-ghost-invalid';
+                if (!activeTarget || !this.isMyTurn()) {
+                    if (el.className !== 'hidden') el.className = 'hidden';
+                    return;
                 }
 
+                const currentStyle = PLAYER_STYLES[this.state.turnIndex];
+                const nextCls = activeTarget.valid
+                    ? `wall-ghost-valid ${currentStyle.wallClass} opacity-75`
+                    : 'wall-ghost-invalid';
+                if (el.className !== nextCls) el.className = nextCls;
+
                 this.positionWallGeometry(el, activeTarget.type, activeTarget.r, activeTarget.c);
-                layer.appendChild(el);
             }
 
             createWallElement(type, r, c, colorClass) {
                 const el = document.createElement('div');
-                el.className = `wall-bar ${colorClass} pointer-events-none z-25`;
+                el.className = `wall-bar ${colorClass} pointer-events-none z-[25]`;
                 this.positionWallGeometry(el, type, r, c);
                 return el;
             }
